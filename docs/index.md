@@ -1,11 +1,8 @@
 <div class="hero" markdown>
 
-# Technical writing portfolio
-## Katsiaryna Salavei
+### Senior Technical Writer | Payments · Enterprise software · Developer docs · AI-assisted workflows
 
-Senior Technical Writer documenting complex technical products for engineers, customers, and business users, from NAND memory and firmware to hardware systems and enterprise software.
-
-The samples on this site are illustrative examples created for this portfolio. They are not documents from my employers, and they contain no confidential or proprietary information.
+The samples on this site were created for this portfolio to show my approach to documentation. They don't come from any employer and contain no confidential information.
 
 </div>
 
