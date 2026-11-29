@@ -21,6 +21,8 @@ I created the samples on this site for my portfolio to show how I structure and 
 -   **[Batch update management interface: user guide](batch-update-management-interface-user-guide-article.md)**
 
     ---
+    
+    Task-based user guide for an interface that manages bulk batch jobs, written for business users.
 
     Task-based user guide for an interface that manages bulk batch jobs, written for business users.
 
@@ -36,13 +38,13 @@ I created the samples on this site for my portfolio to show how I structure and 
 
 -   **[Digital signage playlists: user guide](digital-signage-playlist-management-user-guide-DE.md)**
 
-    ---
+    Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
 
     Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
 
     **DE**
 
-</div>
+    </div>
 
 ## Contact
 
