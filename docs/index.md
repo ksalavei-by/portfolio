@@ -1,11 +1,11 @@
 <div class="hero" markdown>
 
-# Katsiaryna Salavei<br>Technical writing portfolio
+# Technical writing portfolio
+## Katsiaryna Salavei
 
-Senior Technical Writer with 18+ years of experience documenting complex technical products for engineers, customers and business users, from NAND memory and firmware to hardware systems and enterprise software.
+Senior Technical Writer documenting complex technical products for engineers, customers, and business users, from NAND memory and firmware to hardware systems and enterprise software.
 
-[View samples](#writing-samples){ .md-button .md-button--primary }
-[Contact](#contact){ .md-button }
+The samples on this site are illustrative examples created for this portfolio. They are not documents from my employers, and they contain no confidential or proprietary information.
 
 </div>
 
