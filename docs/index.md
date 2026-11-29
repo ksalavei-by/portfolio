@@ -1,7 +1,8 @@
 <div class="hero" markdown>
-I'm a technical writer who documents complex systems for engineers, developers, and end users. Most recently, I wrote payments documentation at Visa and financial software documentation at SimCorp. Before that, I documented insurance software and NAND memory firmware.
+I'm a technical writer who documents complex systems for engineers, developers, and end users. Most recently, I wrote payments documentation at Visa and financial software documentation at SimCorp. Before that, I documented insurance software and NAND memory firmware.    
+
 I enjoy working with engineering and product teams to make technical content clear and usable.
-    
+
 I created the samples on this site for my portfolio to show how I structure and write documentation. They don't come from any employer and contain no confidential information.
 
 </div>
