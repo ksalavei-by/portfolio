@@ -1,7 +1,7 @@
 <div class="hero" markdown>
 
 ## About
-Senior Technical Writer working on payments, enterprise software, and developer documentation. I write for developers, financial institutions, and end users. I've also documented NAND memory firmware.
+Senior Technical Writer working on payments, enterprise software, and developer documentation.
 
 The samples on this site were created for this portfolio to show my approach to documentation. They don't come from any employer and contain no confidential information.
 
