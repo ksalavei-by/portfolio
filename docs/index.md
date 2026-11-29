@@ -1,6 +1,6 @@
 <div class="hero" markdown>
 
-## Senior Technical Writer
+## About
 Payments · Enterprise software · Developer docs · AI-assisted workflows
 
 The samples on this site were created for this portfolio to show my approach to documentation. They don't come from any employer and contain no confidential information.
