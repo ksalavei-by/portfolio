@@ -1,5 +1,5 @@
 <div class="hero" markdown>
-Senior Technical Writer | Payments · Enterprise software · Developer docs · AI-assisted workflows </br>
+Senior Technical Writer | Payments · Enterprise software · Developer docs · AI-assisted workflows <br>
 
 The samples on this site were created for this portfolio to show my approach to documentation. They don't come from any employer and contain no confidential information.
 
