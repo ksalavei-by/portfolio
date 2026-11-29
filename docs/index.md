@@ -4,7 +4,6 @@ I'm a technical writer who documents complex systems for engineers, developers, 
 I enjoy working with engineering and product teams to make technical content clear and usable.
 
 I created the samples on this site for my portfolio to show how I structure and write documentation. They don't come from any employer and contain no confidential information.
-
 </div>
 
 ## Writing samples
