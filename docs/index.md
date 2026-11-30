@@ -14,7 +14,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    Client implementation notice for a code-set change, with separate impact for each audience, testing requirements and a readiness checklist.
+    Client implementation notice for a merchant code-set change: dated milestones, separate actions for acquirers and issuers, testing guidance, and an appendix of affected codes.
 
     **EN**
 
