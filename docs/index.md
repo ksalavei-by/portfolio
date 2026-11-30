@@ -14,7 +14,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    Client implementation notice for a code-set change, with separate impact for each audience, testing requirements and a readiness checklist.
+    Client implementation notice for a merchant code-set change: dated milestones, separate actions for acquirers and issuers, testing guidance, and an appendix of affected codes.
 
     **EN**
 
@@ -22,8 +22,6 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
     
-    Task-based user guide for an interface that manages bulk batch jobs, written for business users.
-
     Task-based user guide for an interface that manages bulk batch jobs, written for business users.
 
     **EN**
@@ -37,8 +35,6 @@ I created the samples on this site for my portfolio to show how I structure and 
     **EN**
 
 -   **[Digital signage playlists: user guide](digital-signage-playlist-management-user-guide-DE.md)**
-
-    Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
 
     Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
 
