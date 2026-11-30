@@ -1,6 +1,6 @@
 # Merchant Classification Code Update
 
-*Client Implementation Notice. Writing sample: Northbridge Payments and all codes, dates, and descriptions in this notice are fictional.*
+*Writing sample: Client implementation notice*
 
 | Field | Detail |
 | --- | --- |
@@ -118,3 +118,7 @@ This notice is general guidance. It doesn't replace your own technical analysis,
 | --- | --- | --- |
 | 5735 (Digital media and subscriptions) | 5736 | Music and audio streaming subscriptions |
 | 5735 (Digital media and subscriptions) | 5737 | Video streaming subscriptions |
+
+---
+
+*This document is an original writing sample. It doesn't describe or disclose any real product, network, or confidential information.*
