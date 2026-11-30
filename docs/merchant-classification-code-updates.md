@@ -1,133 +1,120 @@
-# Merchant Classification Code Updates
+# Merchant Classification Code Update
 
-*Writing sample: Client Implementation Notice*
+*Client Implementation Notice. Writing sample: Northbridge Payments and all codes, dates, and descriptions in this notice are fictional.*
 
----
+| Field | Detail |
+| --- | --- |
+| Notice ID | NB-MCC-2027-04 |
+| Issued by | Northbridge Payments, Network Operations |
+| Published | 15 March 2027 |
+| Effective date | 1 October 2027 |
+| Transition period ends | 31 March 2028 |
+| Audience | Acquirers, issuers, and processors that handle merchant classification data |
 
-## Purpose
+## What's changing
 
-This article notifies clients of upcoming updates to the merchant classification code set and describes the actions clients should take to prepare their systems and processes.
+On 1 October 2027, the merchant classification code set changes in three ways:
 
-## Scope
+1. **Six existing codes get new descriptions.** The code values stay the same.
+2. **Four new codes are added** for business types the current set doesn't cover well, such as EV charging and micromobility rental.
+3. **One legacy code is retired** and split into two more specific codes. The legacy code stays valid until 31 March 2028.
 
-This article applies to any client system that validates, stores, transforms, displays, or reports merchant classification data, including acquiring platforms, issuing platforms, reporting tools, and reconciliation systems.
+Message formats are not changing. Authorization and clearing messages carry classification codes exactly as they do today; only the list of valid values and their descriptions is different.
 
-## Summary of Change
+Appendix A lists every affected code.
 
-The merchant classification code set is being updated to improve merchant categorization across authorization, reporting, and reconciliation workflows. The update comprises three changes:
+## Key dates
 
-- Clarified descriptions for six existing classification values.
-- Introduction of four new classification codes for business types not adequately represented in the current code set.
-- Retirement of one legacy code, replaced by two new, more specific codes.
+| Date | What happens |
+| --- | --- |
+| 1 October 2027 | New codes, replacement codes, and updated descriptions take effect. Acquirers stop assigning code 5735 to new or reclassified merchants. |
+| 1 October 2027 to 31 March 2028 | Transition period. Code 5735 and its two replacements are all valid. |
+| 31 March 2028 | Code 5735 is retired. After this date, transactions carrying it may be declined. |
 
-This update does not change the use of merchant classification codes within authorization or clearing message formats, other than the valid values and their descriptions.
+## Does this affect you?
 
-## Detailed Description of Change
+You are probably affected if any of your systems:
 
-### Updated Descriptions
+- validate classification codes against a fixed list or lookup table
+- store, map, or transform classification codes or descriptions
+- show codes or descriptions to staff, merchants, or cardholders
+- use classification values in reports, dashboards, analytics, or reconciliation
 
-Descriptions for six existing classification values are being updated. The codes themselves remain unchanged.
+Don't overlook support and operations tools. Agents who look up a merchant's category will see the new descriptions too.
 
-**Acquirer impact.** Acquirers must be aware that the displayed and stored descriptions for six existing classification codes will change, even though the underlying code values stay the same.
+If your systems only pass classification codes through, without validating them or applying business rules, you may not need to change anything. You should still confirm that the new values flow through cleanly and that nothing depends on the legacy code after 31 March 2028.
 
-**Issuer impact.** Issuers of the impacted systems must be aware that any reporting, statements, or account management screens showing classification descriptions may need to reflect the updated wording, even though no code values are changing.
+## What acquirers need to do
 
-### New Codes
+- Accept the four new codes in merchant onboarding and boarding validation, and add them wherever staff or merchants choose a code.
+- From 1 October 2027, assign one of the two replacement codes, not legacy code 5735, to any new or reclassified merchant.
+- Move existing merchants off code 5735 before 31 March 2028. Merchants still on it after that date risk having transactions declined.
+- Update the descriptions shown in merchant portals, statements, and internal tools.
 
-Four new classification codes are being added for business types not adequately represented in the current code set.
+## What issuers need to do
 
-**Acquirer impact.** Acquirers must be aware that the four new classification codes must be accepted during merchant onboarding and boarding validation, and made available wherever a classification code is selected or assigned.
+- Support the four new codes and both replacement codes from 1 October 2027. Acquirers can start using them on day one, so these values must not be rejected, defaulted to a generic category, or flagged as invalid.
+- Keep accepting legacy code 5735 until 31 March 2028.
+- Update the descriptions shown on cardholder statements, in reporting, and on account management screens.
+- Review any rules tied to code 5735, such as rewards categories, spend controls, or fraud rules, and extend them to the replacement codes where appropriate.
 
-**Issuer impact.** Issuers of the impacted systems must be aware that the four new classification codes may appear in incoming transaction and reporting data and must be recognized rather than rejected, defaulted, or flagged as invalid.
+## Before the effective date
 
-### Retired Code
+Whatever your role, plan to finish the following before 1 October 2027.
 
-One legacy code is being retired and replaced by two more specific codes. The legacy code remains valid during the defined transition period specified in the Client Checklist below.
+**Reference data.** Update validation rules, lookup tables, database constraints, and any other configuration that lists valid codes.
 
-**Acquirer impact.** Acquirers must be aware that the legacy code should no longer be assigned to new or reclassified merchants once its two replacement codes are available, even though it remains valid for existing merchants for the duration of the transition period.
+**Downstream systems.** Check that reporting feeds, analytics platforms, reconciliation systems, dashboards, and third-party services can receive the new values. If your processor or platform provider hosts any of these, ask what configuration or deployment steps they need from you.
 
-**Issuer impact.** Issuers of the impacted systems must be aware that they must add support for the two replacement codes before the transition period ends, since the legacy code will no longer be accepted once that period closes.
+**Documentation and training.** Update internal documentation, support procedures, onboarding materials, and training content that mention the affected codes or descriptions.
 
-## Determining Applicability
+## Testing
 
-Clients should review systems and processes that:
+Test every system that validates, stores, transforms, displays, or reports classification data. At a minimum, confirm that:
 
-- Validate merchant classification codes against a fixed list.
-- Store merchant classification codes or descriptions.
-- Transform or map classification values.
-- Display classification codes or descriptions to users.
-- Use classification values in reports, dashboards, or analytics.
-- Use classification values in reconciliation processes.
-- Provide classification information to support or operations teams.
+- the four new codes and both replacement codes are accepted
+- legacy code 5735 is still accepted during the transition period
+- updated descriptions appear correctly everywhere descriptions are shown
+- reports and reconciliation produce correct results with the new values
+- downstream systems receive and process the values as expected
 
-Clients whose systems treat classification codes as pass-through data, without applying validation or business rules, may require little or no system change, but should still confirm their systems can process the updated values.
+For pass-through systems with no validation or business logic, an end-to-end check that the new values arrive intact is usually enough.
 
-## Implementation Requirements
+## After go-live
 
-### Validation and Reference Data
+For the first few weeks after 1 October 2027, watch for rejected or defaulted classification values and confirm that reports and reconciliation look right. Track how many merchants still use code 5735 so you can finish reclassification well before 31 March 2028. Keep implementation and testing records according to your organization's retention procedures.
 
-Clients must identify validation rules, lookup tables, database constraints, and other configuration referencing merchant classification codes, and update these components to support the new codes before the effective date specified in the header of this notice.
+## Questions
 
-### Retiring Code
+If you aren't sure whether you're affected, contact your processor or platform provider, or email Northbridge Network Operations at mcc-updates@northbridge.example.
 
-Clients must identify systems referencing the retiring code and update these systems to support the two replacement codes before the transition period ends. Systems receiving the retiring code during the transition period must continue to process the value as expected.
+This notice is general guidance. It doesn't replace your own technical analysis, testing, or release-readiness process.
 
-### Downstream Systems
+## Appendix A: Affected codes
 
-Clients must confirm that downstream and third-party systems can receive and process the new and updated classification values, including:
+### Updated descriptions
 
-- Reporting feeds
-- Analytics platforms
-- Reconciliation systems
-- Dashboards
-- Processor- or platform-hosted services
+| Code | Current description | New description |
+| --- | --- | --- |
+| 4121 | Taxicabs and limousines | Taxis, limousines, and app-based ride services |
+| 5814 | Fast food restaurants | Quick-service restaurants, including counter service and drive-through |
+| 5968 | Direct marketing: continuity and subscription | Recurring subscriptions for physical goods |
+| 7011 | Hotels and motels | Hotels, motels, and resorts, excluding short-term home rentals |
+| 7372 | Computer programming and data processing | Software development and IT services |
+| 8299 | Schools and educational services, not elsewhere classified | Educational services not elsewhere classified, including online courses |
 
-Clients should coordinate with their processor or platform provider where client-specific configuration or deployment steps are required.
+### New codes
 
-### Documentation and Training
+| Code | Description |
+| --- | --- |
+| 4795 | Micromobility rental: shared e-scooters and bikes |
+| 5553 | Electric vehicle charging stations |
+| 5824 | Peer-to-peer resale marketplaces |
+| 7398 | Coworking and flexible office space |
 
-Clients must update internal documentation, support procedures, onboarding materials, and training referencing affected classification codes or descriptions.
+### Retired code and replacements
 
-## Testing Requirements
-
-Clients must test any system that validates, stores, transforms, displays, or reports merchant classification data, and confirm that:
-
-- New classification codes are accepted.
-- Updated descriptions display correctly wherever descriptions are used.
-- The retiring code remains supported during the transition period.
-- The two replacement codes are supported from the effective date.
-- Reports and reconciliation processes handle the updated values correctly.
-- Downstream systems receive and process the values as expected.
-- Support and operational tools display the correct classification descriptions.
-
-Clients whose systems pass classification codes through without applying validation or business logic may not require formal testing, but must confirm that no workflow depends on the retiring code remaining valid after the transition period.
-
-## Client Checklist
-
-### Before the Effective Date
-
-- Identify systems and processes that use merchant classification codes or descriptions.
-- Review validation rules, lookup tables, and reference data.
-- Add support for the new classification codes.
-- Update systems that reference the retiring code.
-- Confirm downstream and processor- or platform-provider readiness.
-- Update reporting, reconciliation, and support documentation.
-- Complete testing of affected systems.
-
-### After the Effective Date
-
-- Monitor for validation errors or rejected classification values.
-- Confirm that reports and reconciliation processes reflect the updated values correctly.
-- Monitor use of the retiring code during the transition period.
-- Resolve unexpected processing or reporting issues.
-- Retain implementation and testing records per your organization's procedures.
-
-## Additional Guidance
-
-This notice provides general implementation guidance for client planning and testing and does not replace an organization's own technical analysis, testing procedures, or release-readiness process.
-
-Clients uncertain whether they are affected should review their use of merchant classification data and, where applicable, coordinate with their processor or platform provider.
-
----
-
-*This document is an original writing sample. It doesn't describe or disclose any real product, network, or confidential information.*
+| Legacy code | Replacement code | Use the replacement for |
+| --- | --- | --- |
+| 5735 (Digital media and subscriptions) | 5736 | Music and audio streaming subscriptions |
+| 5735 (Digital media and subscriptions) | 5737 | Video streaming subscriptions |
