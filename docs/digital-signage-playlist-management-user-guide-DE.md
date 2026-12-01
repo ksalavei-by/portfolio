@@ -4,56 +4,65 @@
 
 ## Überblick
 
-Mit der **Playlist-Verwaltung** erstellen und planen Sie Inhalte für Ihr gesamtes Bildschirmnetzwerk zentral – von einzelnen Standorten bis hin zu ganzen Filialgruppen. Sie legen fest, welche Inhalte wann und auf welchen Bildschirmen angezeigt werden, ohne jeden Bildschirm einzeln konfigurieren zu müssen.
-
-In diesem Artikel erfahren Sie, wie Sie eine Playlist erstellen, Inhalte zeitlich planen und Bildschirmgruppen zuweisen.
-
-## Inhalte zentral verwalten und ausspielen
-
-Bisher mussten Inhalte für jeden Bildschirm einzeln hochgeladen und zeitlich geplant werden. Bei größeren Bildschirmnetzwerken entstand dadurch ein erheblicher manueller Aufwand, insbesondere wenn sich Inhalte häufig ändern, z. B. bei saisonalen Angeboten oder Tagesaktionen.
-
-Mit der Playlist-Verwaltung erstellen Sie eine Playlist einmal und weisen sie mehreren Bildschirmen oder Bildschirmgruppen gleichzeitig zu.
+In der Playlist-Verwaltung stellen Sie Inhalte für Ihre Bildschirme zentral zusammen und legen fest, wann diese Inhalte angezeigt werden. Sie erstellen eine Playlist einmal und weisen sie einzelnen Bildschirmen oder Bildschirmgruppen zu. Sie müssen die Bildschirme nicht einzeln konfigurieren. Das spart vor allem dann Zeit, wenn sich Inhalte häufig ändern, z. B. bei saisonalen Angeboten oder Tagesaktionen.
 
 ## Playlist-Verwaltung öffnen
 
+**Voraussetzung:** Ihrer Rolle ist die Berechtigung **Playlist-Verwaltung (Bearbeiten)** zugewiesen.
+
 1. Melden Sie sich am Verwaltungsportal an.
-2. Wählen Sie **Inhalte** > **Playlist-Verwaltung**.
+2. Wählen Sie **Inhalte > Playlist-Verwaltung**.
 
-Wenn diese Option nicht angezeigt wird, wenden Sie sich an eine Person mit Administratorberechtigungen. Die Berechtigung **Playlist-Verwaltung (Bearbeiten)** muss unter **Einstellungen** > **Rollenberechtigungen** aktiviert sein.
+**Ergebnis:** Die Playlist-Verwaltung wird geöffnet.
 
-## Eine Playlist erstellen
+Wenn der Menüpunkt **Playlist-Verwaltung** nicht angezeigt wird, fehlt Ihnen die Berechtigung. Wenden Sie sich an einen Administrator. Der Administrator aktiviert die Berechtigung unter **Einstellungen > Rollenberechtigungen**.
+
+## Playlist erstellen
 
 1. Wählen Sie **Neue Playlist**.
-2. Geben Sie einen Namen und optional eine Beschreibung ein. So können Sie die Playlist später leichter wiederfinden.
-3. Wählen Sie **Inhalt hinzufügen**, um Bilder, Videos oder Wegweiser aus der Mediathek auszuwählen.
-4. Ordnen Sie die Inhalte durch Ziehen und Ablegen in der gewünschten Reihenfolge an.
-5. Legen Sie für jedes Inhaltselement die Anzeigedauer fest, oder übernehmen Sie die Standarddauer für alle Elemente.
-6. Wählen Sie **Speichern**.
+2. Geben Sie einen Namen ein.
+3. Optional: Geben Sie eine Beschreibung ein.
+4. Wählen Sie **Inhalt hinzufügen**.
+5. Wählen Sie in der Mediathek die gewünschten Bilder, Videos oder Wegweiser aus.
+6. Ziehen Sie die Elemente in die gewünschte Reihenfolge.
+7. Legen Sie für jedes Element die Anzeigedauer fest. Alternativ übernehmen Sie die Standarddauer.
+8. Wählen Sie **Speichern**.
 
-## Inhalte zeitlich planen
+**Ergebnis:** Die Playlist wird gespeichert und in der Playlist-Verwaltung angezeigt.
 
-Sie können festlegen, wann eine Playlist aktiv ist, statt sie dauerhaft wiederzugeben.
+## Zeitplan festlegen
 
-1. Öffnen Sie die gewünschte Playlist und wählen Sie **Zeitplan bearbeiten**.
-2. Legen Sie ein Start- und Enddatum fest, oder wählen Sie **Unbefristet**, wenn die Playlist ohne Enddatum aktiv bleiben soll.
-3. Optional können Sie die Anzeige auf bestimmte Wochentage oder Tageszeiten beschränken. Beispielsweise können Sie ein Mittagsangebot nur zwischen 11:00 und 14:00 Uhr anzeigen.
-4. Wählen Sie **Zeitplan speichern**.
+Wenn Sie keinen Zeitplan festlegen, wird die Playlist dauerhaft angezeigt. Mit einem Zeitplan legen Sie fest, wann die Playlist angezeigt wird.
 
-Wenn sich die Zeitpläne mehrerer Playlists überschneiden, zeigt der Bildschirm die Playlist mit der höheren Priorität an. Sie legen die Priorität in den Playlist-Einstellungen fest.
+1. Öffnen Sie die Playlist.
+2. Wählen Sie **Zeitplan bearbeiten**.
+3. Legen Sie das Startdatum fest.
+4. Legen Sie das Enddatum fest. Wenn die Playlist ohne Enddatum angezeigt werden soll, wählen Sie **Unbefristet**.
+5. Optional: Beschränken Sie die Anzeige auf bestimmte Wochentage oder Uhrzeiten, z. B. auf 11:00 bis 14:00 Uhr für ein Mittagsangebot.
+6. Wählen Sie **Zeitplan speichern**.
 
-## Playlists Bildschirmen zuweisen
+**Ergebnis:** Die Playlist wird nur im festgelegten Zeitraum angezeigt.
 
-1. Öffnen Sie die gewünschte Playlist und wählen Sie **Bildschirme zuweisen**.
-2. Wählen Sie einzelne Bildschirme aus, oder wählen Sie eine ganze **Bildschirmgruppe**, z. B. alle Bildschirme eines Filialstandorts.
-3. Wählen Sie **Zuweisung übernehmen**.
+Wenn sich die Zeitpläne mehrerer Playlists überschneiden, zeigt der Bildschirm die Playlist mit der höheren Priorität an. Die Priorität legen Sie in den Playlist-Einstellungen fest.
 
-Die Änderung wird nach der nächsten Synchronisierung auf den zugewiesenen Bildschirmen wirksam. Der Status jedes Bildschirms – **Aktualisiert**, **Ausstehend** oder **Offline** – wird in der Übersicht angezeigt.
+## Playlist Bildschirmen zuweisen
+
+1. Öffnen Sie die Playlist.
+2. Wählen Sie **Bildschirme zuweisen**.
+3. Wählen Sie einzelne Bildschirme oder eine Bildschirmgruppe aus, z. B. alle Bildschirme einer Filiale.
+4. Wählen Sie **Zuweisung übernehmen**.
+
+**Ergebnis:** Die Bildschirme übernehmen die Playlist bei der nächsten Synchronisierung. In der Übersicht wird für jeden Bildschirm einer der folgenden Status angezeigt:
+
+- **Aktualisiert:** Der Bildschirm hat die Playlist übernommen.
+- **Ausstehend:** Der Bildschirm hat die Playlist noch nicht empfangen.
+- **Offline:** Der Bildschirm ist nicht mit dem Netzwerk verbunden.
 
 ## Tipps
 
-- Erstellen Sie Bildschirmgruppen nach Standort oder Verwendungszweck, z. B. **Eingangsbereich** oder **Kassenbereich**. So können Sie Playlists künftig schneller zuweisen, ohne einzelne Bildschirme erneut auszuwählen.
-- Nutzen Sie die Prioritätseinstellung gezielt für kurzfristige Aktionen. Eine hochpriorisierte Playlist mit begrenztem Zeitraum überschreibt automatisch die reguläre Playlist, ohne dass Sie diese vorübergehend deaktivieren müssen.
-- Prüfen Sie den Bildschirmstatus nach einer Zuweisung, insbesondere bei Bildschirmen mit instabiler Netzwerkverbindung. Ein Bildschirm mit dem Status **Ausstehend** hat die neue Playlist möglicherweise noch nicht empfangen.
+- Gruppieren Sie Bildschirme nach Standort oder Zweck, z. B. Eingangsbereich oder Kasse. Weisen Sie neue Playlists dann der Gruppe zu.
+- Erstellen Sie für kurzfristige Aktionen eine eigene Playlist mit begrenztem Zeitraum und höherer Priorität. Die Aktions-Playlist wird anstelle der regulären Playlist angezeigt. Sie müssen die reguläre Playlist nicht deaktivieren.
+- Prüfen Sie nach jeder Zuweisung den Status der Bildschirme. Bildschirme mit instabiler Netzwerkverbindung bleiben häufig länger im Status **Ausstehend**.
 
 ## Verwandte Themen
 
