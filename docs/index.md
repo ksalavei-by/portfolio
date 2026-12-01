@@ -14,7 +14,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    Client implementation notice for a merchant code-set change: dated milestones, separate actions for acquirers and issuers, testing guidance, and an appendix of affected codes.
+    Client implementation notice for a merchant classification code change, written for acquirers, issuers and processors: key dates, code changes, transaction processing rules, required actions for each audience and testing guidance.
 
 -   **[Batch update management interface (user guide, EN)](batch-update-management-interface-user-guide-article.md)**
 
