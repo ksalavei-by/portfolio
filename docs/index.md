@@ -45,4 +45,5 @@ I created the samples on this site for my portfolio to show how I structure and 
 ## Contact
 
 - LinkedIn: [katsiaryna-salavei](https://www.linkedin.com/in/katsiaryna-salavei-11a99b13)
+- GitHub: [ksalavei-by](https://github.com/ksalavei-by)
 - Email: katesalavey@gmail.com
