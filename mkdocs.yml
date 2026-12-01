@@ -15,7 +15,7 @@ theme:
     - content.code.copy
 
 nav:
-  - Home: index.md
+  - Katsiaryna Salavei: index.md
   - Writing samples:
       - "Merchant classification code updates (client notice, EN)": merchant-classification-code-updates.md
       - "Batch update management interface (user guide, EN)": batch-update-management-interface-user-guide-article.md
