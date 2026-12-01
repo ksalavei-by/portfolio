@@ -22,7 +22,7 @@ I created the samples on this site for my portfolio to show how I structure and 
     
     Task-based user guide for an interface that manages bulk batch jobs, written for business users.
     
--   **[NAND wear leveling: high-level specification](dynamic-wear-leveling-controller-architecture-spec.md)**
+-   **[NAND wear leveling (high-level specification, EN)](dynamic-wear-leveling-controller-architecture-spec.md)**
 
     ---
 
