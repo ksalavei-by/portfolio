@@ -10,39 +10,33 @@ I created the samples on this site for my portfolio to show how I structure and 
 
 <div class="grid cards" markdown>
 
--  **[Merchant classification code updates: client notice](merchant-classification-code-updates.md)**
+-  **[Merchant classification code updates (client notice, EN)](merchant-classification-code-updates.md)**
 
     ---
 
-    Client implementation notice for a merchant code-set change: dated milestones, separate actions for acquirers and issuers, testing guidance, and an appendix of affected codes.
+    Client implementation notice for a merchant classification code change, written for acquirers, issuers and processors: key dates, code changes, transaction processing rules, required actions for each audience and testing guidance.
 
-    **EN**
-
--   **[Batch update management interface: user guide](batch-update-management-interface-user-guide-article.md)**
+-   **[Batch update management interface (user guide, EN)](batch-update-management-interface-user-guide-article.md)**
 
     ---
     
     Task-based user guide for an interface that manages bulk batch jobs, written for business users.
-
-    **EN**
-
--   **[NAND wear-leveling controller: design specification](dynamic-wear-leveling-controller-architecture-spec.md)**
+    
+-   **[NAND wear-leveling controller (design specification, EN)](dynamic-wear-leveling-controller-architecture-spec.md)**
 
     ---
 
     Engineering specification for a NAND flash wear-leveling controller, written for firmware and verification engineers: register interface, interaction with garbage collection, and verification requirements.
 
-    **EN**
-
--   **[Digital signage playlists: user guide](digital-signage-playlist-management-user-guide-DE.md)**
+    
+-   **[Digital signage playlists (user guide, DE)](digital-signage-playlist-management-user-guide-DE.md)**
 
     Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
-
-    **DE**
-
+    
     </div>
 
 ## Contact
 
 - LinkedIn: [katsiaryna-salavei](https://www.linkedin.com/in/katsiaryna-salavei-11a99b13)
+- GitHub: [ksalavei-by](https://github.com/ksalavei-by)
 - Email: katesalavey@gmail.com
