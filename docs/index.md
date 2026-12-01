@@ -22,11 +22,11 @@ I created the samples on this site for my portfolio to show how I structure and 
     
     Task-based user guide for an interface that manages bulk batch jobs, written for business users.
     
--   **[NAND wear-leveling controller (design specification, EN)](dynamic-wear-leveling-controller-architecture-spec.md)**
+-   **[NAND wear leveling: high-level specification](dynamic-wear-leveling-controller-architecture-spec.md)**
 
     ---
 
-    Engineering specification for a NAND flash wear-leveling controller, written for firmware and verification engineers: register interface, interaction with garbage collection, and verification requirements.
+    High-level specification for NAND flash wear leveling, written for firmware, product and verification teams: goals and non-goals, approach, per-product decisions, interfaces and success criteria.
 
     
 -   **[Digital signage playlists (user guide, DE)](digital-signage-playlist-management-user-guide-DE.md)**

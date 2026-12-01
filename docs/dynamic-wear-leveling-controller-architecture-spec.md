@@ -1,146 +1,67 @@
-# Dynamic Wear-Leveling Controller
+# Wear leveling: high-level specification
 
-*Writing sample: Internal design specification*
+*Writing sample: High-level specification*
 
----
-## Revision history
+## Summary
 
-| Version | Author | Summary of change |
-|---|---|---|
-| 0.1 | K. Salavei | Initial draft based on controller architecture design review |
-| 0.2 | K. Salavei | Added garbage collection interaction notes based on firmware team feedback |
+Wear leveling keeps every NAND block in the drive aging at about the same rate, so the drive reaches its rated endurance instead of failing early because a few blocks wore out. This document states what the feature must achieve. The firmware design documents describe how.
 
-## 1. Purpose and scope
+## Problem
 
-The **Dynamic Wear-Leveling Controller (DWLC)** is a firmware-facing hardware block that tracks program/erase (P/E) cycle counts for NAND flash blocks and ranks free blocks for write allocation.
+Each NAND block survives only a limited number of erase cycles, and real workloads are uneven. Some data changes constantly; other data is written once and kept for years. Left alone, the drive keeps recycling the same small set of free blocks while blocks holding long-lived data sit idle. A few blocks wear out while most still have plenty of life left.
 
-DWLC distributes write activity across blocks by ranking available blocks according to erase count. The Flash Translation Layer (FTL) retains final block-selection authority and can apply additional criteria, such as bad-block avoidance or thermal spreading.
+## Goals and non-goals
 
-This specification is intended for engineers who implement or verify FTL firmware or integrate firmware with the DWLC hardware interface.
+**Goals**, in priority order when they conflict:
 
-The specification assumes familiarity with NAND flash concepts, including blocks, pages, and program/erase cycles. It describes general NAND behavior only where that behavior affects DWLC operation.
+1. **Reliable wear records.** Wear history survives power loss and is never under-reported.
+2. **Full endurance.** The drive reaches its rated endurance on standard workloads and on realistic worst cases.
+3. **Even wear.** No block wears much faster or slower than the rest, for the drive's whole life.
+4. **Low cost.** Extra writes and added latency from wear leveling stay within defined budgets.
 
-## 2. Background
+**Non-goals**
 
-NAND flash cells degrade as program/erase cycles accumulate. Repeated electrical stress can increase program and erase latency and eventually reduce cell reliability.
+- Raising endurance beyond what the NAND supports.
+- Bad-block handling and garbage collection. Both have their own specifications; the interfaces with them are listed below.
 
-Because NAND blocks are erased as a unit, uneven write patterns can cause some physical blocks to accumulate erase cycles faster than others. For example, repeatedly updating the same logical address can cause a small subset of physical blocks to wear faster than the rest of the die.
+## Approach
 
-DWLC maintains an erase-count value for each tracked block and uses those values to rank free blocks for allocation. This allows the FTL to use hardware-maintained wear information without implementing its own erase-count tracking.
+The drive tracks how worn each block is and uses that in four ways.
 
-## 3. Functional overview
+1. **Wear-aware placement.** Short-lived data goes to less-worn blocks, which absorb the erase cycles. Long-lived data goes to more-worn blocks so they can rest. Blocks near end of life do not hold long-lived data, because worn blocks retain data for a shorter time.
+2. **Relocating long-lived data.** When long-lived data keeps fresh blocks out of rotation for too long, the drive moves it to more-worn blocks and returns the fresh blocks to use. This runs in the background within a fixed budget and yields to user activity. It still makes a guaranteed minimum of progress, so sustained load cannot stall it indefinitely.
+3. **Protecting wear records.** Wear records are saved so that they survive sudden power loss. When a record is uncertain, the drive assumes slightly more wear, never less, and by a bounded amount.
+4. **Reporting.** The drive reports its wear to the host and warns well before end of life.
 
-DWLC operates between the FTL's write-allocation request and the block-selection logic.
+## Decisions set per product
 
-```text
-[FTL write request] → [DWLC: candidate block ranking] → [Block allocator] → [NAND array]
-                                  ↑
-                        [Per-block erase-count table]
-```
+Each product sets these to match its NAND type and market, in configuration rather than firmware code:
 
-When the FTL requests a free block, DWLC ranks the available free blocks by erase count and returns a ranked candidate list.
+- How large a wear gap is tolerated before relocation starts, when it stops, and when it is forced regardless of load.
+- The write and latency budget for background work.
+- The wear level above which blocks no longer hold long-lived data, and the policy late in life when most blocks are past it.
+- When the end-of-life warning is raised.
 
-The FTL uses the candidate list as a recommendation and can apply additional selection criteria before choosing a block. For example, the FTL can deprioritize a candidate because of bad-block handling or thermal distribution requirements.
+## Interfaces
 
-## 4. Wear-leveling modes
+- **Garbage collection** carries out the relocations that wear leveling requests. The two specifications must agree on who decides when their choices conflict.
+- **Bad-block management** removes retired blocks from wear statistics. End-of-life warnings take spare-block levels into account as well as wear.
 
-DWLC supports dynamic and static wear leveling.
+## Success criteria
 
-| Mode | Description | Typical use |
-|---|---|---|
-| **Dynamic wear leveling** | Ranks blocks that are already in the free pool and available for new writes. | Default mode. Distributes wear among blocks that are actively reused. |
-| **Static wear leveling** | Relocates long-lived data from low-erase-count blocks so that those blocks can re-enter the free pool. | Addresses wear imbalance caused by cold data occupying blocks with relatively low erase counts. |
+The feature is complete when endurance testing passes on standard client and enterprise workloads and on one worst case: a drive mostly full of unchanging data with a small region rewritten constantly. Testing must show that:
 
-Dynamic wear leveling is enabled when the DWLC is enabled.
+- the gap between the most-worn and least-worn blocks stays within product limits throughout;
+- the drive reaches its rated endurance;
+- wear-leveling overhead stays within its write and latency budgets;
+- after repeated power-loss tests, wear records are never below the true value and only slightly above it.
 
-Static wear leveling is enabled by `DWLC_STATIC_EN`. A static wear-leveling pass starts when the difference between the lowest and highest erase counts among tracked blocks exceeds `DWLC_STATIC_THRESHOLD`.
+## Open questions
 
-Static wear leveling isn't triggered on a fixed schedule. This prevents relocation when the erase-count distribution is already within the configured threshold.
-
-## 5. Register interface
-
-The following registers configure and report DWLC operation.
-
-| Register | Address offset | Access | Description |
-|---|---:|---|---|
-| `DWLC_CTRL` | `0x00` | R/W | Control register. Bit 0 enables DWLC. Bit 1 (`DWLC_STATIC_EN`) enables static wear leveling. |
-| `DWLC_STATIC_THRESHOLD` | `0x04` | R/W | Erase-count spread that triggers a static wear-leveling relocation pass. Default: `500` cycles. |
-| `DWLC_BLOCK_COUNT_TABLE_PTR` | `0x08` | R/W | Base address of the per-block erase-count table in controller SRAM. |
-| `DWLC_MAX_ERASE_COUNT` | `0x0C` | R | Highest erase count currently observed among tracked blocks. Used for endurance telemetry. |
-| `DWLC_RELOCATION_COUNT` | `0x10` | R | Cumulative number of static wear-leveling relocations performed since the last reset. Used to monitor wear-leveling overhead. |
-
-### Control bits
-
-| Register | Bit | Name | Description |
-|---|---:|---|---|
-| `DWLC_CTRL` | 0 | — | `1` enables DWLC ranking. `0` disables DWLC ranking and returns block selection to the FTL. |
-| `DWLC_CTRL` | 1 | `DWLC_STATIC_EN` | `1` enables static wear leveling. `0` disables static wear leveling. |
-
-## 6. Interaction with garbage collection
-
-DWLC ranking and FTL garbage collection (GC) perform separate functions.
-
-GC identifies blocks that can be reclaimed. After GC relocates valid pages and erases a reclaimed block, the block returns to the free pool. DWLC can then include the block in its candidate ranking.
-
-DWLC doesn't select GC victim blocks. Victim selection remains the responsibility of the FTL and can use criteria such as the number of invalid pages.
-
-This separation allows wear distribution and space reclamation to be implemented and verified independently.
-
-### Processing sequence
-
-The expected sequence is:
-
-1. The FTL selects a block for garbage collection.
-2. GC relocates any valid pages.
-3. The FTL erases the reclaimed block.
-4. The block enters the free pool.
-5. DWLC includes the block in subsequent candidate rankings.
-
-## 7. Verification requirements
-
-Design Verification must verify the following behaviors before DWLC integration sign-off:
-
-- In dynamic mode, candidate blocks are ranked in ascending order of erase count.
-- Static wear-leveling relocation starts when the erase-count spread exceeds `DWLC_STATIC_THRESHOLD`.
-- Static wear-leveling relocation doesn't start when the erase-count spread is equal to or below `DWLC_STATIC_THRESHOLD`.
-- `DWLC_MAX_ERASE_COUNT` reports the highest erase count among tracked blocks.
-- `DWLC_RELOCATION_COUNT` increments correctly for static wear-leveling relocations.
-- `DWLC_RELOCATION_COUNT` resets according to the defined reset behavior.
-- DWLC ranking remains correct while GC adds reclaimed blocks to the free pool.
-- Clearing `DWLC_CTRL` bit 0 disables DWLC ranking and restores FTL-default block selection.
-- Enabling and disabling static wear leveling through `DWLC_STATIC_EN` produces the expected behavior.
-
-## 8. Firmware integration
-
-The FTL must treat the DWLC candidate list as a recommendation. The FTL retains final block-selection authority and can deprioritize a candidate when other selection criteria apply.
-
-Firmware is responsible for:
-
-- Reading `DWLC_MAX_ERASE_COUNT` periodically for device health and endurance telemetry.
-- Configuring `DWLC_STATIC_THRESHOLD` during initialization when the platform requires a value other than the default.
-- Monitoring `DWLC_RELOCATION_COUNT` to identify unusually frequent static wear-leveling activity.
-- Applying FTL-specific block-selection criteria after receiving the DWLC candidate list.
-- Maintaining existing bad-block handling independently of DWLC ranking.
-
-A high relocation count can indicate a workload that causes significant wear-leveling activity. Firmware should use this value as a diagnostic metric rather than as a direct indication of device failure.
-
-## 9. Glossary
-
-**Erase count**
-The number of erase operations recorded for a physical NAND block.
-
-**Flash Translation Layer (FTL)**
-The firmware layer that maps host logical addresses to physical NAND locations and manages functions such as block allocation, garbage collection, wear leveling, and bad-block handling.
-
-**Garbage collection (GC)**
-The process of reclaiming blocks that contain invalid data. GC relocates valid pages, erases the block, and returns it to the free pool.
-
-**Program/erase (P/E) cycle**
-A program and erase operation sequence applied to a NAND block. P/E cycles contribute to NAND cell wear.
-
-**Wear leveling**
-A technique for distributing erase activity across physical NAND blocks to reduce uneven wear.
+- How should SLC-cache blocks be leveled, and how much should an SLC-mode erase count toward a block's wear?
+- Which default limits suit QLC products, given their lower endurance and shorter data retention?
+- Should wear statistics appear in the end-user health tool, or only for support teams?
 
 ---
 
-*This document is an original writing sample. It doesn't describe or disclose any real product, architecture, or confidential information.*
+*This document is an original writing sample. It doesn't describe or disclose any real product, network, or confidential information.*
