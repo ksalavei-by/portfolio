@@ -25,7 +25,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 -   **[NAND wear leveling (high-level specification, EN)](dynamic-wear-leveling-controller-architecture-spec.md)**
 
     ---
-
+    
     High-level specification for NAND flash wear leveling, written for firmware, product and verification teams: goals and non-goals, approach, per-product decisions, interfaces and success criteria.
 
     
