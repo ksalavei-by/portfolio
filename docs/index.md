@@ -31,6 +31,8 @@ I created the samples on this site for my portfolio to show how I structure and 
     
 -   **[Digital signage playlists (user guide, DE)](digital-signage-playlist-management-user-guide-DE.md)**
 
+   ---
+
     Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
     
     
