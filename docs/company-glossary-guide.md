@@ -1,10 +1,8 @@
-# How to build a company glossary people actually use
+# How to build a company glossary
 
 *Writing sample: Article*
 
 This guide is for the person who sets up and runs a company glossary, usually a technical writer or knowledge manager. It uses one word, "tokenization", to show how to separate meanings, write entries, link them, and decide who owns what.
-
-At a bank, the digital assets, payments, and AI teams can all say "we need to tokenize this" in the same meeting and mean three different jobs. Nobody is wrong, but everyone leaves with a different plan. A good glossary prevents that by giving each meaning its own entry and linking it to the terms around it.
 
 ## The problem: one word, three meanings
 
@@ -26,7 +24,7 @@ Context words help too:
 
 1. **Collect 30 to 50 terms people trip over.** Look at meeting notes, onboarding questions, support tickets, and chat threads that start with "what do you mean by...".
 2. **Find the overloaded terms.** Ask two or three teams what each term means to them. Different answers mean you need separate entries.
-3. **Give each meaning its own entry, named `Term (Qualifier)`.** For example: Tokenization (Asset), Tokenization (Payment), Tokenization (NLP). Use this format everywhere: in titles, links, and tables.
+3. **Give each meaning its own entry, named `Term (Qualifier)`.** For example: Tokenization (Asset), Tokenization (Payment), Tokenization (NLP). Use this format everywhere: in titles, links and tables.
 4. **Use one template for every entry,** with the same fields in the same order:
     - **Definition:** one or two plain sentences.
     - **Distinguishing feature:** the one-line test that sets this meaning apart.
@@ -56,16 +54,16 @@ Context words help too:
 - If teams define the same thing differently, the team that owns the underlying system or process decides.
 - If that doesn't settle it within two weeks, the maintainer escalates to both team leads.
 
-**Retiring a term.** Set the status to Deprecated and add a "Use instead" link at the top. Archive the page after 12 months. Don't delete it, because old documents still link to it.
+**Retiring a term.** Set Status to Deprecated and add a "Use instead" link at the top. Archive the page after 12 months. Don't delete it, because old documents still link to it.
 
 ## Set it up in Confluence
 
 1. **Create a Glossary space.** Add one parent page per letter and one child page per entry, so the page tree works as an index.
 2. **Create a page template** containing a Page Properties macro with the nine template fields as row names and blank values.
-3. **Label every entry** `glossary`, plus one domain label, such as `glossary-finance`, `glossary-payments,` or `glossary-ai`.
+3. **Label every entry** `glossary`, plus one domain label, such as `glossary-finance`, `glossary-payments` or `glossary-ai`.
 4. **Add a Page Properties Report** to the space home page. Filter it by the `glossary` label and show Owner, Status and Last reviewed. Sort by Last reviewed to see overdue entries.
 5. **Create a disambiguation page for each overloaded word** (see the example below).
-6. **Connect Rovo Definitions.** On Confluence Cloud Standard, Premium, and Enterprise plans with AI turned on, Rovo explains highlighted terms by generating a definition from your content. For an overloaded word, it may pick the wrong meaning. Override it:
+6. **Connect Rovo Definitions.** On Confluence Cloud Standard, Premium and Enterprise plans with AI turned on, Rovo explains highlighted terms by generating a definition from your content. For an overloaded word, it may pick the wrong meaning. Override it:
     - Add a custom definition for each meaning, scoped to the space of the team that uses it, and link it to the glossary entry.
     - Set the site-wide definition to point to the disambiguation page.
 
@@ -111,7 +109,7 @@ Owner teams are illustrative.
 - Every entry uses the nine-field template and has an owner team.
 - Every abbreviation is spelled out on first use.
 - "Not to be confused with" links go both ways.
-- A named maintainer, a proposal route, and a dispute rule are written on the glossary home page.
+- A named maintainer, a proposal route and a dispute rule are written on the glossary home page.
 - Rovo Definitions for overloaded words point to the glossary.
 
-The same pattern works for any word your teams use differently. "Account", "customer", "release," and "model" are common candidates.
+The same pattern works for any word your teams use differently. "Account", "customer", "release" and "model" are common candidates.
