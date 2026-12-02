@@ -21,6 +21,7 @@ nav:
       - "Batch update management interface (user guide, EN)": batch-update-management-interface-user-guide-article.md
       - "NAND wear leveling (high-level specification, EN)": dynamic-wear-leveling-controller-architecture-spec.md
       - "Digital signage playlists (user guide, DE)": digital-signage-playlist-management-user-guide-DE.md
+      - "How to build a company glossary (article, EN)": company-glossary-guide.md
   - How this site is built: how-this-site-is-built.md
 
 markdown_extensions:
