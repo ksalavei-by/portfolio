@@ -33,6 +33,13 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
     
+    
+   -   **[How to build a company glossary (article, EN)](company-glossary-guide.md)**
+
+    ---
+
+    Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, a standard entry template, ownership, linking and a Confluence setup, with tokenization as the worked example.
+
     </div>
 
 ## Contact
