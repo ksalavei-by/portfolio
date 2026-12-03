@@ -20,10 +20,10 @@ In Waterfall teams, I follow common steps to make sure the document is accurate 
 In an Agile team, I work alongside developers, and the documentation moves forward alongside the work.
 In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (see [batch update management guide](batch-update-management-interface-user-guide-article.md).
 
-1. **Join backlog refinement.** Flag which stories need documentation so the effort is included in the estimates.
-2. **Make documentation part of "done."** Agree with the team that a task is complete only when its documentation is.
-3. **Plan the documentation work.** Take on the documentation tasks at sprint planning, along with the development work.
-4. **Follow the team's progress.** Attend the stand-ups, start drafting early from the specs or designs, and raise blockers quickly.
-5. **Write as the work progresses.** Update the documentation during the sprint, not at the end.
-6. **Review with the team.** Check the draft and the UI text with the developer or tester, and apply their comments within the sprint.
-7. **Deliver and reflect.** Ship the documentation with the task, show it at the sprint review, and raise any documentation issues at the retrospective.
+1. Join backlog refinement. Flag which stories need documentation so the effort is included in the estimates.
+2. Make documentation part of "done." Agree with the team that a task is complete only when its documentation is.
+3. Plan the documentation work. Take on the documentation tasks at sprint planning, along with the development work.
+4. Follow the team's progress. Attend the stand-ups, start drafting early from the specs or designs, and raise blockers quickly.
+5. Write as the work progresses. Update the documentation during the sprint, not at the end.
+6. Review with the team. Check the draft and the UI text with the developer or tester, and apply their comments within the sprint.
+7. Deliver and reflect. Ship the documentation with the task, show it at the sprint review, and raise any documentation issues at the retrospective.
