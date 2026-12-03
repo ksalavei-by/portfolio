@@ -12,3 +12,21 @@ This is the process I follow when I write a client implementation notice, such a
 8. Send the draft to the assigned SMEs for approval to make sure the notice can be added to the combined draft of all notices for the release.
 9. Send the draft for peer review, then apply the comments from the peer review and the SME review.
 10. Check that the notice is ready to publish: free of errors, consistent with the template, and grammatically and factually accurate.
+
+```mermaid
+flowchart TB
+    subgraph prep["Prepare and draft"]
+        direction LR
+        A[Assignment] --> B[Understand] --> C[Research] --> D[First draft]
+    end
+    subgraph review["Review and release"]
+        direction LR
+        E[SME meeting] --> F[SME approval] --> G[Peer review] --> H[Publish check]
+        G -->|Repeat until no comments| G
+    end
+    prep --> review
+    classDef prepare fill:#E1F5EE,stroke:#0F6E56,color:#085041
+    classDef release fill:#EEEDFE,stroke:#534AB7,color:#3C3489
+    class A,B,C,D prepare
+    class E,F,G,H release
+```
