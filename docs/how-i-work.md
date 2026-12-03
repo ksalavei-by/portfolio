@@ -1,6 +1,8 @@
 # How I work
 
-This is the process I follow when I write a client implementation notice, such as the [merchant classification sample](merchant-classification-code-updates.md) on this site.
+## Working with Waterfall teams
+
+In Waterfall teams, I follow common steps to make sure the document is accurate and delivered on time (see [merchant classification sample](merchant-classification-code-updates.md).
 
 1. Receive the assignment and the initial contacts, usually a project manager and an architect.
 2. Contact them to understand the change. Collect the available documentation (specification, conceptual approach) and the names of other contacts, such as developers and testers.
@@ -12,3 +14,16 @@ This is the process I follow when I write a client implementation notice, such a
 8. Send the draft to the assigned SMEs for approval to make sure the notice can be added to the combined draft of all notices for the release.
 9. Send the draft for peer review, then apply the comments from the peer review and the SME review.
 10. Check that the notice is ready to publish: free of errors, consistent with the template, and grammatically and factually accurate.
+
+## Working with Agile teams
+
+In an Agile team, I work alongside developers, and the documentation moves forward alongside the work.
+In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (see [batch update management guide](batch-update-management-interface-user-guide-article.md).
+
+1. Join backlog refinement. Flag which stories need documentation so the effort is included in the estimates.
+2. Make documentation part of "done." Agree with the team that a task is complete only when its documentation is.
+3. Plan the documentation work. Take on the documentation tasks at sprint planning, along with the development work.
+4. Follow the team's progress. Attend the stand-ups, start drafting early from the specs or designs, and raise blockers quickly.
+5. Write as the work progresses. Update the documentation during the sprint, not at the end.
+6. Review with the team. Check the draft and the UI text with the developer or tester, and apply their comments within the sprint.
+7. Deliver and reflect. Ship the documentation with the task, show it at the sprint review, and raise any documentation issues at the retrospective.
