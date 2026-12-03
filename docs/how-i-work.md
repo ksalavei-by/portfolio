@@ -27,3 +27,16 @@ In an Agile team, I work alongside the developers, and the documentation moves f
 5. Write as the work progresses. Update the documentation during the sprint, not at the end.
 6. Review with the team. Check the draft and the UI text with the developer or tester, and apply their comments within the sprint.
 7. Deliver and reflect. Ship the documentation with the task, show it at the sprint review, and raise any documentation issues at the retrospective.
+
+## How I read specs
+
+Technical specifications are a great source for building user documentation, especially when there is no access to the product itself. Below are steps I follow when working with technical specifications.
+
+1. Check the spec's version and owner. Note which version I'm using and who can answer my questions.
+2. Read the whole spec for my audience. Start with what is in scope and out of scope, decide who the document is for, and note what the product must do and what limits it.
+3. Check the status of each requirement. Some are still proposed or might be cut, and I don't want to document a feature that never ships.
+4. List the gaps. Write down anything vague, assumed, or unclear, and ask the SMEs. Record who answered each question, and have the owner confirm the answers, so I can trace them later.
+5. Check the existing docs. Reuse what I can.
+6. Draft and trace. Sort the content into tasks, concepts, and references. Use the spec's terms and values, and make sure every requirement is either covered or left out on purpose.
+7. Get it reviewed. SMEs check that it's accurate, and the owner approves it.
+8. Keep it in sync. Update the docs when the spec changes.
