@@ -32,12 +32,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     High-level specification for NAND flash wear leveling, written for firmware, product and verification teams: goals and non-goals, approach, per-product decisions, interfaces and success criteria.
 
--   **[Digital signage playlists (user guide, DE)](digital-signage-playlist-management-user-guide-DE.md)**
-
-    ---
-
-    Customer-facing user guide for creating and scheduling playlists and assigning them to screens.
-
+  
 -   **[How to build a company glossary (article, EN)](company-glossary-guide.md)**
 
     ---
