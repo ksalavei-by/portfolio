@@ -12,8 +12,6 @@ Wear leveling keeps every NAND flash block in a drive aging at about the same ra
 - **Firmware engineers** use it as the basis for design.
 - **Test engineers** use it to plan verification. The success criteria at the end are written to be testable.
 
-Terms that may be unfamiliar are explained in [Terms used](#terms-used).
-
 ## Problem
 
 Each NAND block survives only a limited number of erase cycles, and real workloads are uneven. Some data changes constantly. Other data is written once and kept for years. Left alone, the drive keeps recycling the same small set of free blocks, while blocks holding long-lived data sit idle. A few blocks wear out while most still have plenty of life left.
@@ -74,13 +72,7 @@ The feature is complete when endurance testing passes on standard client and ent
 - wear-leveling overhead stays within its write and delay budgets;
 - after repeated power-loss tests, recovered wear records are never below the true value and never above it by more than one save interval.
 
-## Open questions
-
-- How should blocks that serve special roles, such as a fast write cache, be leveled, and how much should their erases count toward wear?
-- Which default limits suit products with lower endurance and shorter data retention?
-- Should wear statistics appear in the end-user health tool, or only for support teams?
-
-## Terms used
+## Glossary
 
 - **Block:** the smallest unit of NAND that can be erased. It contains many pages.
 - **Erase cycle:** one erase of a block, followed by new writes. Each block survives only a limited number of them.
