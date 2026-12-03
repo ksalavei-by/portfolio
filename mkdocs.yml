@@ -21,6 +21,7 @@ nav:
       - "Batch update management interface (user guide, EN)": batch-update-management-interface-user-guide-article.md
       - "NAND wear leveling (high-level specification, EN)": dynamic-wear-leveling-controller-architecture-spec.md
       - "How to build a company glossary (article, EN)": company-glossary-guide.md
+      - How I work: how-i-work.md
   - How this site is built: how-this-site-is-built.md
 
 markdown_extensions:
