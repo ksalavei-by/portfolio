@@ -12,7 +12,7 @@ The term "tokenization" has several meanings, depending on the context, which ma
 |---|---|---|---|
 | Tokenization (Asset) | Digital assets | **Value.** Owning the token means owning part of a real asset. | A €10M property issued as 10M tokens worth €1 each |
 | Tokenization (Payment) | Payments security | **Nothing usable.** A card number is swapped for a random substitute, and only a secure vault can map it back. | A digital wallet sends the merchant a device token, not the card number |
-| Tokenization (Natural Language Processing (NLP)) | AI and data science | **Language.** Text is split into units that a language model converts into numbers. | "unbelievable" split into un + believ + able (illustrative) |
+| Tokenization (Natural language processing (NLP)) | AI and data science | **Language.** Text is split into units that a language model converts into numbers. | "unbelievable" split into un + believ + able (illustrative) |
 
 **The quick test:** ask what the token carries. Value means asset, nothing usable means payment, and language means NLP.
 
