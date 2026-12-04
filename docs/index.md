@@ -18,7 +18,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    Client implementation notice for a merchant classification code change, written for acquirers, issuers and processors: key dates, code changes, transaction processing rules, required actions for each audience and testing guidance.
+    Client implementation notice for a merchant classification code change, written for acquirers, issuers and processors: key dates, code changes, transaction processing rules, required actions for each audience, and testing guidance.
 
 -   **[Batch update management interface (user guide, EN)](batch-update-management-interface-user-guide-article.md)**
 
@@ -30,14 +30,14 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    High-level specification for NAND flash wear leveling, written for firmware, product and verification teams: goals and non-goals, approach, per-product decisions, interfaces and success criteria.
+    High-level specification for NAND flash wear leveling, written for firmware, product and verification teams: goals and non-goals, approach, per-product decisions, interfaces, and success criteria.
 
   
 -   **[How to build a company glossary (article, EN)](company-glossary-guide.md)**
 
     ---
 
-    Process article on building a company glossary.
+    Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, a standard entry template, ownership rules, linking, and a Confluence setup.
 
 </div>
 
