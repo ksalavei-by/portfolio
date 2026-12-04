@@ -28,7 +28,7 @@ Message formats are not changing. Clients should update their systems, reference
 
 | Who | Action | Deadline | Requirement |
 |-----|--------|----------|-------------|
-| Issuers and processors | Accept new and replacement codes in production without rejecting them or replacing them with default values | 1 September 2027 | Mandatory |
+| Issuers and processors that validate, store or display classification codes | Accept new and replacement codes in production without rejecting them or replacing them with default values | 1 September 2027 | Mandatory |
 | Issuers | Extend rules that reference `D400`, `R540` or `L100` to the corresponding new codes | 1 October 2027 | Recommended |
 | Acquirers and payment facilitators | Stop assigning `D400`; use `D410`, `D420` or `D490` for new and reclassified merchants | 1 October 2027 | Mandatory |
 | Acquirers and payment facilitators | Migrate all `D400` merchants, and reclassify `L100` and `R540` merchants that no longer qualify | 31 March 2028 | Mandatory |
@@ -48,7 +48,7 @@ All dates and times are in UTC. Authorization deadlines apply to the authorizati
 | 31 January 2028 | Recommended milestone: at least 75% of each acquirer's `D400` volume migrated. |
 | 31 March 2028, 23:59 | Last date `D400` is accepted in authorization messages. Deadline for reclassifying `L100` and `R540` merchants that no longer qualify. |
 | 1 April 2028, 00:00 | Northbridge rejects authorizations carrying `D400`. |
-| 30 April 2028, 23:59 | Last date clearing records for purchases carrying `D400` are accepted. |
+| 30 April 2028, 23:59 | Last date clearing records carrying `D400` are accepted, only for transactions authorized on or before 31 March 2028. |
 | 31 March 2029, 23:59 | Last date refunds, reversals and dispute messages that reference an original `D400` transaction are accepted with `D400`. |
 
 ## Classification code changes

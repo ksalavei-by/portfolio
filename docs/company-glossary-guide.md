@@ -4,13 +4,15 @@
 
 This guide is for the person who sets up and runs a company glossary, usually a technical writer or knowledge manager. It uses one word, "tokenization", to show how to separate meanings, write entries, link them, and decide who owns what.
 
-## The problem: one word, three meanings
+## The problem
+
+The term "tokenization" has several meanings, depending on the context, which may confuse readers.
 
 | Meaning | Team | What the token carries | Example |
 |---|---|---|---|
 | Tokenization (Asset) | Digital assets | **Value.** Owning the token means owning part of a real asset. | A €10M property issued as 10M tokens worth €1 each |
 | Tokenization (Payment) | Payments security | **Nothing usable.** A card number is swapped for a random substitute, and only a secure vault can map it back. | A digital wallet sends the merchant a device token, not the card number |
-| Tokenization (NLP) | AI and data science | **Language.** Text is split into units that a language model converts into numbers. | "unbelievable" split into un + believ + able (illustrative) |
+| Tokenization (Natural Language Processing (NLP)) | AI and data science | **Language.** Text is split into units that a language model converts into numbers. | "unbelievable" split into un + believ + able (illustrative) |
 
 **The quick test:** ask what the token carries. Value means asset, nothing usable means payment, and language means NLP.
 
@@ -20,7 +22,9 @@ Context words help too:
 - **Payment:** vault, primary account number (PAN), PCI DSS (the card industry's data security standard)
 - **NLP:** large language model (LLM), context window (how much text a model reads at once), embedding (text converted into a list of numbers)
 
-## Build the glossary in six steps
+## Solution
+
+Build the glossary.
 
 1. **Collect 30 to 50 terms people trip over.** Look at meeting notes, onboarding questions, support tickets, and chat threads that start with "what do you mean by...".
 2. **Find the overloaded terms.** Ask two or three teams what each term means to them. Different answers mean you need separate entries.

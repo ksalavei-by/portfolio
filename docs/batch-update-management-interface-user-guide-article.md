@@ -56,7 +56,7 @@ To sort the table, select a column heading. To reverse the sort order, select th
 ## Update multiple jobs
 
 !!! warning "Important"
-    You can't undo a bulk action. To reverse a change, apply the opposite action—for example, resume paused jobs. Each change is recorded in [Change history](#review-recent-changes).
+    You can't undo a bulk action. To reverse a change, apply the opposite action: resume paused jobs, reschedule jobs back with the opposite offset or their original run time, or reassign them to the previous owner. Change history shows each change.
 
 1. Select the checkbox for each job that you want to update.
 
