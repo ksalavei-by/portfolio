@@ -1,3 +1,4 @@
+---
 <div class="hero" markdown>
 
 # Katsiaryna Salavei
@@ -14,30 +15,29 @@ I created the samples on this site for my portfolio to show how I structure and 
 
 <div class="grid cards" markdown>
 
--   **[Merchant classification code updates (client notice, EN)](merchant-classification-code-updates.md)**
+-   **[Merchant classification code updates (client notice)](merchant-classification-code-updates.md)**
 
     ---
 
-    Client implementation notice for a merchant classification code change, written for acquirers, issuers and processors: key dates, code changes, transaction processing rules, required actions for each audience, and testing guidance.
+    Client implementation notice for a merchant classification code change, written for acquirers, issuers, and processors: key dates, code changes, transaction processing rules, required actions for each audience, and testing guidance.
 
--   **[Batch update management interface (user guide, EN)](batch-update-management-interface-user-guide-article.md)**
+-   **[Batch update management interface (user guide)](batch-update-management-interface-user-guide-article.md)**
 
     ---
 
     Task-based user guide for an interface that manages bulk batch jobs, written for business users.
 
--   **[NAND wear leveling (high-level specification, EN)](dynamic-wear-leveling-controller-architecture-spec.md)**
+-   **[NAND wear leveling (high-level specification)](dynamic-wear-leveling-controller-architecture-spec.md)**
 
     ---
 
-    High-level specification for NAND flash wear leveling, written for firmware, product and verification teams: goals and non-goals, approach, per-product decisions, interfaces, and success criteria.
+    High-level specification for NAND flash wear leveling, written for firmware, product, and verification teams: scope and goals, approach, per-product decisions, interfaces, and success criteria.
 
-  
--   **[How to build a company glossary (article, EN)](company-glossary-guide.md)**
+-   **[How to build a company glossary (article)](company-glossary-guide.md)**
 
     ---
 
-    Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, a standard entry template, ownership rules, linking, and a Confluence setup.
+    Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, using a standard entry template, assigning ownership, linking entries, and setting up Confluence.
 
 </div>
 
@@ -45,4 +45,4 @@ I created the samples on this site for my portfolio to show how I structure and 
 
 - LinkedIn: [katsiaryna-salavei](https://www.linkedin.com/in/katsiaryna-salavei-11a99b13)
 - GitHub: [ksalavei-by](https://github.com/ksalavei-by)
-- Email: katesalavey@gmail.com
+- Email: [katesalavey@gmail.com](mailto:katesalavey@gmail.com)
