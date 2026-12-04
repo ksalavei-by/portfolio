@@ -37,7 +37,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, a standard entry template, ownership rules, linking, and a Confluence setup, with tokenization as the worked example.
+    Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, a standard entry template, ownership rules, linking, and a Confluence setup.
 
 </div>
 
