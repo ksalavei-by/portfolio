@@ -2,7 +2,7 @@
 
 ## Working with Waterfall teams
 
-In Waterfall teams, I follow common steps to make sure the document is accurate and delivered on time (for an example of the resulting document, see [merchant classification sample](merchant-classification-code-updates.md)).
+In Waterfall teams, I follow standard steps to ensure the document is accurate and delivered on time (see [Merchant classification code updates](merchant-classification-code-updates.md) for an example of the resulting document).
 
 1. Receive the assignment and the initial contacts, usually a project manager and an architect.
 2. Contact them to understand the change. Collect the available documentation (specification, conceptual approach) and the names of other contacts, such as developers and testers.
@@ -17,8 +17,7 @@ In Waterfall teams, I follow common steps to make sure the document is accurate 
 
 ## Working with Agile teams
 
-In an Agile team, I work alongside developers, and the documentation moves forward alongside the work.
-In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (for an example of the resulting document, see [batch update management guide](batch-update-management-interface-user-guide-article.md)).
+In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (see [Batch update management interface](batch-update-management-interface-user-guide-article.md) for an example of the resulting document).
 
 1. Join backlog refinement. Flag which stories need documentation so the effort is included in the estimates.
 2. Make documentation part of "done." Agree with the team that a task is complete only when its documentation is.
@@ -30,7 +29,7 @@ In an Agile team, I work alongside the developers, and the documentation moves f
 
 ## How I read specs
 
-Technical specifications are a great source for building user documentation, especially when there is no access to the product itself. Below are steps I follow when working with technical specifications.
+Technical specifications are a great source for building user documentation, especially when one doesn't have access to the product itself. Below are steps I follow when working with technical specifications.
 
 1. Check the spec's version and owner. Note which version I'm using and who can answer my questions.
 2. Read the whole spec for my audience. Start with what is in scope and out of scope, decide who the document is for, and note what the product must do and what limits it.
