@@ -1,3 +1,4 @@
+---
 site_name: "Katsiaryna Salavei: Technical writing portfolio"
 site_description: Documentation samples by Katsiaryna Salavei, technical writer
 site_url: https://ksalavei-by.github.io/portfolio/
@@ -17,10 +18,10 @@ theme:
 nav:
   - Katsiaryna Salavei: index.md
   - Writing samples:
-      - "Merchant classification code updates (client notice, EN)": merchant-classification-code-updates.md
-      - "Batch update management interface (user guide, EN)": batch-update-management-interface-user-guide-article.md
-      - "NAND wear leveling (high-level specification, EN)": dynamic-wear-leveling-controller-architecture-spec.md
-      - "How to build a company glossary (article, EN)": company-glossary-guide.md
+      - "Merchant classification code updates (client notice)": merchant-classification-code-updates.md
+      - "Batch update management interface (user guide)": batch-update-management-interface-user-guide-article.md
+      - "NAND wear leveling (high-level specification)": dynamic-wear-leveling-controller-architecture-spec.md
+      - "How to build a company glossary (article)": company-glossary-guide.md
       - How I work: how-i-work.md
   - How this site is built: how-this-site-is-built.md
 
