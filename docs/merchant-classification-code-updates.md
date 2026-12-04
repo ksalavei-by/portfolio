@@ -44,7 +44,7 @@ All dates and times are in UTC. Authorization deadlines apply to the authorizati
 | 1 June 2027 | New and replacement codes are available in the test environment. |
 | 1 September 2027 | Issuer and processor readiness date. Production systems must accept the new and replacement codes. |
 | 1 October 2027, 00:00 | New codes, replacement codes and updated descriptions take effect. Acquirers may begin sending the new codes. `D400` can no longer be assigned to new merchants. |
-| From 15 January 2028 | Monthly reports listing merchants still classified under `D400` are sent to acquirers. |
+| From 15 November 2027 | Monthly reports listing merchants still classified under `D400` are sent to acquirers. |
 | 31 January 2028 | Recommended milestone: at least 75% of each acquirer's `D400` volume migrated. |
 | 31 March 2028, 23:59 | Last date `D400` is accepted in authorization messages. Deadline for reclassifying `L100` and `R540` merchants that no longer qualify. |
 | 1 April 2028, 00:00 | Northbridge rejects authorizations carrying `D400`. |

@@ -2,6 +2,13 @@
 
 *Writing sample: High-level specification*
 
+| Field | Detail |
+|-------|--------|
+| Version | 1.0 |
+| Owner | Firmware architecture team |
+| Status | Approved |
+| Date | 4 December 2026 |
+
 ## Summary
 
 Wear leveling keeps every NAND flash block in a drive aging at about the same rate. This lets the drive reach its rated endurance instead of failing early because a few blocks wore out. This document states what the feature must achieve. The firmware design documents describe how.
@@ -32,10 +39,10 @@ Each NAND block survives only a limited number of erase cycles, and real workloa
 
 ## Approach
 
-The drive tracks how worn each block is and uses that information in four ways.
+The drive measures wear as the number of erase cycles each block has completed. It tracks the wear of every block and uses that information in four ways.
 
 1. **Wear-aware placement.** Short-lived data goes to less-worn blocks, which absorb the erase cycles. Long-lived data goes to more-worn blocks so they can rest. Blocks near the end of their life do not hold long-lived data, because worn blocks keep data for a shorter time.
-2. **Relocating long-lived data.** When long-lived data keeps fresh blocks out of use for too long, the drive moves it to more-worn blocks and returns the fresh blocks to use. This runs in the background within a fixed budget and yields to user activity. It still makes a guaranteed minimum of progress, so sustained load cannot stall it indefinitely.
+2.  **Relocating long-lived data.** When long-lived data keeps fresh blocks out of use for too long, the drive moves it to more-worn blocks and returns the fresh blocks to use. The target blocks must stay below the wear level at which blocks stop holding long-lived data, which is set per product. This runs in the background within a fixed budget and yields to user activity. It still makes a guaranteed minimum of progress, so sustained load cannot stall it indefinitely.
 3. **Protecting wear records.** Wear records are saved so that they survive sudden power loss. See [Wear record protection](#wear-record-protection).
 4. **Reporting.** The drive reports its wear to the host and warns well before end of life.
 
@@ -50,7 +57,7 @@ Wear records are the basis for every placement and relocation decision, so the d
 
 ## Decisions set per product
 
-Each product sets the following to match its NAND type and market, in configuration rather than in firmware code:
+This specification deliberately gives no numeric values for these settings. Each product sets the following to match its NAND type and market, in configuration rather than in firmware code:
 
 - How large a wear gap is tolerated before relocation starts, when it stops, and when it is forced regardless of load.
 - The write and delay budget for background work.
