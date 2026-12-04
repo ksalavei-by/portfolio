@@ -4,7 +4,9 @@
 
 This guide is for the person who sets up and runs a company glossary, usually a technical writer or knowledge manager. It uses one word, "tokenization", to show how to separate meanings, write entries, link them, and decide who owns what.
 
-## The problem: one word, three meanings
+## The problem
+
+The term "tokenization" has several meanings, depending on the context, which may confuse readers.
 
 | Meaning | Team | What the token carries | Example |
 |---|---|---|---|
@@ -18,9 +20,11 @@ Context words help too:
 
 - **Asset:** ledger, settlement, real-world assets (RWA)
 - **Payment:** vault, primary account number (PAN), PCI DSS (the card industry's data security standard)
-- **NLP:** large language model (LLM), context window (how much text a model reads at once), embedding (text converted into a list of numbers)
+- **Natural Language Processing (NLP):** large language model (LLM), context window (how much text a model reads at once), embedding (text converted into a list of numbers)
 
-## Build the glossary in six steps
+## Solution
+
+Build the glossary.
 
 1. **Collect 30 to 50 terms people trip over.** Look at meeting notes, onboarding questions, support tickets, and chat threads that start with "what do you mean by...".
 2. **Find the overloaded terms.** Ask two or three teams what each term means to them. Different answers mean you need separate entries.
