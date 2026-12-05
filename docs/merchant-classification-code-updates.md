@@ -154,16 +154,3 @@ To test behavior after MCC 5400 is retired, use test environment profile `NB-TES
 | Clearing record with MCC 5400, authorized after cutoff | `NB-TEST-RETIRE` | Rejected with reject code 0114 |
 | Refund or chargeback referencing an original MCC 5400 transaction | `NB-TEST-RETIRE` | Accepted |
 | Recurring transaction with a new MCC after reclassification | Standard | Not declined because of the MCC change |
-
-## Fees and compliance
-
-- Fee program and reporting group assignments for MCC 5400 carry over to MCCs 5410, 5420, and 5490.
-- Merchants moved from MCC 5540 or 7100 take the fee program of their new MCC.
-- Fee programs for MCCs 4155, 4170, 5575, and 7200 will be published in the Northbridge Fee Schedule effective 1 October 2027.
-- MCCs with updated descriptions keep their current fee programs.
-- Monthly reports listing merchants still on MCC 5400 will be sent to acquirers from 15 November 2027.
-- From 1 April 2028, the Northbridge Merchant Data Quality Program will review merchants that remain on MCC 7100 or 5540 but no longer meet the narrowed descriptions. Acquirers with misclassified merchants might be subject to non-compliance assessments.
-
-## Questions
-
-Contact your Northbridge client representative, or email mcc-updates@northbridge.example and quote Article 4.2 of the October 2027 Technical Implementation Guide.
