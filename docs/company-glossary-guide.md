@@ -2,11 +2,9 @@
 
 *Writing sample: Process article*
 
-| *Attribute* | *Detail* |
-|-------------|----------|
-| *Audience* | *Technical writers and knowledge managers who set up and run a company glossary* |
-| *Purpose* | *Show how to separate meanings, write entries, link them, and assign owners, using one overloaded word, "tokenization"* |
-| *Skills* | *Terminology management and information architecture* |
+- *Audience: Technical writers and knowledge managers who set up and run a company glossary*
+- *Purpose: Show how to separate meanings, write entries, link them, and assign owners, using one overloaded word, "tokenization"*
+- *Skills: Terminology management and information architecture*
 
 ## The problem
 
