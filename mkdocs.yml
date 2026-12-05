@@ -19,7 +19,7 @@ nav:
   - Katsiaryna Salavei: index.md
   - Writing samples:
       - "Merchant classification code updates (client notice)": merchant-classification-code-updates.md
-      - "Batch Update Management (user guide)": batch-update-management-interface-user-guide-article.md
+      - "Batch update management (user guide)": batch-update-management-interface-user-guide-article.md
       - "NAND wear leveling (high-level specification)": dynamic-wear-leveling-controller-architecture-spec.md
       - "How to build a company glossary (article)": company-glossary-guide.md
       - How I work: how-i-work.md
