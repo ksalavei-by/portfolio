@@ -16,18 +16,6 @@
 | Applies to | Acquirers, issuers, processors, payment facilitators |
 | Regions | All |
 
-- *Audience: Acquirers, issuers, processors, and payment facilitators*
-- *Purpose: Show how to document a network-wide change for several client types*
-- *Skills: Technical implementation writing and information design*
-
-| Field | Detail |
-|-------|--------|
-| Release | October 2027 Business Enhancements |
-| Article | 4.2 |
-| Effective date | 1 October 2027 |
-| Applies to | Acquirers, issuers, processors, payment facilitators |
-| Regions | All |
-
 ## Impact summary
 
 | Client type | Requirement | Authorization System | Clearing Platform | Dispute Resolution | Testing |
