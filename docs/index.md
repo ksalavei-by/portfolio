@@ -21,7 +21,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     Client implementation notice for a merchant classification code change, written for acquirers, issuers, and processors: key dates, code changes, transaction processing rules, required actions for each audience, and testing guidance.
 
--   **[Batch Update Management (user guide)](batch-update-management-interface-user-guide-article.md)**
+-   **[Batch update management (user guide)](batch-update-management-interface-user-guide-article.md)**
 
     ---
 
