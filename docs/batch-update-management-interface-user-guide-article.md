@@ -2,6 +2,10 @@
 
 *Writing sample: User guide*
 
+- *Audience: Business users who monitor and update scheduled batch jobs*
+- *Purpose: Show how to write a task-based guide for a screen with bulk actions*
+- *Skills: Task-based writing and user interface documentation*
+
 ## Overview
 
 Batch Update Management is a single screen in Batch Manager where you can review, filter, and update scheduled batch jobs. Use it to change run times, pause jobs during maintenance, or review recent changes without opening each job individually.

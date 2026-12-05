@@ -1,8 +1,10 @@
 # How to build a company glossary
 
-*Writing sample: Article*
+*Writing sample: Process article*
 
-This guide is for the person who sets up and runs a company glossary, usually a technical writer or knowledge manager. It uses one word, "tokenization", to show how to separate meanings, write entries, link them, and decide who owns what.
+- *Audience: Technical writers and knowledge managers who set up and run a company glossary*
+- *Purpose: Show how to separate meanings, write entries, link them, and assign owners, using one overloaded word, "tokenization"*
+- *Skills: Terminology management and information architecture*
 
 ## The problem
 

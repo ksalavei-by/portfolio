@@ -31,7 +31,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     ---
 
-    High-level specification for NAND flash wear leveling, written for firmware, product, and verification teams: scope and goals, approach, per-product decisions, interfaces, and success criteria.
+       High-level specification for NAND flash wear leveling, written for product teams, firmware engineers, and test engineers: scope and goals, approach, requirements, per-product decisions, interfaces, and success criteria.
 
 -   **[How to build a company glossary (article)](company-glossary-guide.md)**
 

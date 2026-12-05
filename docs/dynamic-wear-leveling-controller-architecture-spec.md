@@ -1,6 +1,10 @@
-# Wear leveling: high-level specification
+# NAND wear leveling
 
 *Writing sample: High-level specification*
+
+- *Audience: Product teams, firmware engineers, and test engineers*
+- *Purpose: Show how to specify what a feature must achieve*
+- *Skills: Requirements writing and technical specification*
 
 | Field | Detail |
 |-------|--------|
@@ -12,12 +16,6 @@
 ## Summary
 
 Wear leveling keeps every NAND flash block in a drive aging at about the same rate. This lets the drive reach its rated endurance instead of failing early because a few blocks wore out. This document states what the feature must achieve. The firmware design documents describe how.
-
-## Who this is for
-
-- **Product teams** use this document to understand what the feature promises and which settings they control.
-- **Firmware engineers** use it as the basis for design.
-- **Test engineers** use it to plan verification. The success criteria at the end are written to be testable.
 
 ## Problem
 
