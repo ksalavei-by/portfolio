@@ -2,6 +2,10 @@
 
 *Writing sample: client notice*
 
+- *Audience: Acquirers, issuers, processors, and payment facilitators*
+- *Purpose: Show how to document a network-wide change for acquirers, issuers, and processors*
+- *Skills: Technical implementation writing and information design*
+
 *Northbridge is a fictional card network. This article follows the general structure of card-network technical implementation guides and doesn't describe any real network, product, or rule. Code values are illustrative and don't correspond to ISO 18245 assignments.*
 
 | Field | Detail |
