@@ -21,11 +21,11 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     Client implementation notice for a merchant classification code change, written for acquirers, issuers, and processors: key dates, code changes, transaction processing rules, required actions for each audience, and testing guidance.
 
--   **[Batch update management interface (user guide)](batch-update-management-interface-user-guide-article.md)**
+-   **[Batch Update Management (user guide)](batch-update-management-interface-user-guide-article.md)**
 
     ---
 
-    Task-based user guide for an interface that manages bulk batch jobs, written for business users.
+    Task-based user guide for the Batch Update Management screen in Batch Manager, written for business users: viewing, filtering, and updating multiple scheduled batch jobs at once.
 
 -   **[NAND wear leveling (high-level specification)](dynamic-wear-leveling-controller-architecture-spec.md)**
 
