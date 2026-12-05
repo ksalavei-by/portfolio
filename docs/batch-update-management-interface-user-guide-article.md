@@ -1,6 +1,8 @@
-# Batch Update Management
-
 *Writing sample: User guide*
+
+- *Audience: Business users who monitor and update scheduled batch jobs*
+- *Purpose: Show how to write a task-based guide for a screen with bulk actions*
+- *Skills: Task-based writing and user interface documentation*
 
 ## Overview
 
