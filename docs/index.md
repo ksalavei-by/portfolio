@@ -2,7 +2,9 @@
 
 # Katsiaryna Salavei
 
-I'm a technical writer who documents complex systems for engineers, developers, and end users. Most recently, I wrote payments documentation at Visa and financial software documentation at SimCorp. Before that, I documented insurance software and NAND memory firmware.
+**Senior technical writer for payments, enterprise software, and developer documentation**
+
+I document complex systems for engineers, developers, and end users. Most recently, I wrote payments documentation at Visa and financial software documentation at SimCorp. Before that, I documented insurance software and NAND memory firmware.
 
 I enjoy working with engineering and product teams to make technical content clear and usable.
 
