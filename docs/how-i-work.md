@@ -18,7 +18,7 @@ flowchart LR
 - **Verify with SMEs:** I hold one review meeting with all the SMEs so disagreements come up and are settled together, not in separate email threads. Afterward I send the updated draft to everyone who attended so they can confirm I captured each change.
 - **Approve and publish:** I get written SME approval so the article can go into the release's combined draft. Then it goes through peer review and a final check against the template, the facts, and the grammar.
 
-**Example:** [Merchant category code updates](merchant-classification-code-updates.md), a technical implementation guide written this way.
+**Document Example:** [Merchant category code updates](merchant-classification-code-updates.md)
 
 **In practice:** On a global payments platform, I also ran the tool that assembled each release's guide from individual articles and published the first draft to the writing team. Writers could see their articles in context and cross-check each other's work before review. Across two annual releases, none of my articles missed a review deadline or needed major rework after publication.
 
@@ -39,7 +39,7 @@ flowchart LR
 - **Review with developers and testers:** I check the draft and the UI text with the developer or tester and apply their comments within the sprint.
 - **Ship with the feature:** The documentation ships with the task. I show it at the sprint review and raise any documentation problems at the retrospective.
 
-**Example:** [Batch update management](batch-update-management-interface-user-guide-article.md), a user guide written this way.
+**Document Example:** [Batch update management](batch-update-management-interface-user-guide-article.md)
 
 **In practice:** On a financial software product, I released the user guides and release notes every sprint, working with architects, consultants, engineers, and product owners.
 
