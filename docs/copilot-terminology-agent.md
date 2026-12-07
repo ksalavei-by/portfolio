@@ -6,7 +6,7 @@
 - *Purpose: Show how to write and test agent instructions that give consistent, grounded answers*
 - *Skills: Writing instructions for AI agents and test design*
 
-Many companies keep several glossaries, each owned by a different team. The same term can mean one thing in a legal glossary and another in an engineering one, so people who look it up in different places get different answers. To build and maintain the glossaries themselves, see [How to build a company glossary](company-glossary-guide.md).
+Many companies keep several glossaries, each owned by a different team. The same term can mean one thing in a legal glossary and another in an engineering one, so people who look it up in different places get different answers. To build and maintain the glossaries themselves, see [Build a company glossary](company-glossary-guide.md).
 
 This agent searches four glossaries and gives every answer in the same format, called a term card. When glossaries disagree, the card shows which definition takes precedence and how the others differ. You create the agent in Microsoft 365 Copilot with Agent Builder, so you don't need Copilot Studio.
 
