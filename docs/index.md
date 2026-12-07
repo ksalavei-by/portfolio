@@ -32,12 +32,12 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     High-level specification for NAND flash wear leveling, written for product teams, firmware engineers, and test engineers: scope and goals, approach, requirements, per-product decisions, interfaces, and success criteria.
 
--   **[How to build a company glossary (process article)](company-glossary-guide.md)**
+-   **[Build a company glossary (process article)](company-glossary-guide.md)**
 
     ---
 
     Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, using a standard entry template, assigning ownership, linking entries, and setting up Confluence.
-    
+
 -   **[Create a Copilot agent for company terminology (how-to guide)](copilot-terminology-agent.md)**
 
     ---
