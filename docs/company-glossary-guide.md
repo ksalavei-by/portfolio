@@ -6,31 +6,29 @@
 - *Purpose: Show how to separate meanings, write entries, link them, and assign owners, using one overloaded word, "tokenization"*
 - *Skills: Terminology management and information architecture*
 
-## The problem
+## Find the overloaded words
 
-The term "tokenization" has several meanings, depending on the context, which may confuse readers.
+The term "tokenization" has several meanings, depending on the context, which may confuse readers. Three teams in this example use it differently: digital assets, payments security, and natural language processing (NLP), the branch of AI that works with human language.
 
 | Meaning | Team | What the token carries | Example |
 |---|---|---|---|
-| Tokenization (Asset) | Digital assets | **Value.** Owning the token means owning part of a real asset. | A €10M property issued as 10M tokens worth €1 each |
-| Tokenization (Payment) | Payments security | **Nothing usable.** A card number is swapped for a random substitute, and only a secure vault can map it back. | A digital wallet sends the merchant a device token, not the card number |
-| Tokenization (Natural language processing (NLP)) | AI and data science | **Language.** Text is split into units that a language model converts into numbers. | "unbelievable" split into un + believ + able (illustrative) |
+| Tokenization (Asset) | Digital Assets | **Value.** Owning the token means owning part of a real asset. | A €10M property issued as 10M tokens worth €1 each |
+| Tokenization (Payment) | Payments Security | **Nothing usable.** A card number is swapped for a random substitute, and only a secure vault can map it back. | A digital wallet sends the merchant a device token, not the card number |
+| Tokenization (NLP) | AI and Data Science | **Language.** Text is split into units that a language model converts into numbers. | "unbelievable" split into un + believ + able (illustrative) |
 
 **The quick test:** ask what the token carries. Value means asset, nothing usable means payment, and language means NLP.
 
 Context words help too:
 
 - **Asset:** ledger, settlement, real-world assets (RWA)
-- **Payment:** vault, primary account number (PAN), PCI DSS (the card industry's data security standard)
+- **Payment:** vault, primary account number (PAN), Payment Card Industry Data Security Standard (PCI DSS)
 - **NLP:** large language model (LLM), context window (how much text a model reads at once), embedding (text converted into a list of numbers)
 
-## Solution
-
-Build the glossary.
+## Build the glossary
 
 1. **Collect 30 to 50 terms people trip over.** Look at meeting notes, onboarding questions, support tickets, and chat threads that start with "what do you mean by...".
 2. **Find the overloaded terms.** Ask two or three teams what each term means to them. Different answers mean you need separate entries.
-3. **Give each meaning its own entry, named `Term (Qualifier)`.** For example: Tokenization (Asset), Tokenization (Payment), Tokenization (NLP). Use this format everywhere: in titles, links and tables.
+3. **Give each meaning its own entry, named `Term (Qualifier)`.** For example: Tokenization (Asset), Tokenization (Payment), Tokenization (NLP). Use this format everywhere: in titles, links, and tables.
 4. **Use one template for every entry,** with the same fields in the same order:
     - **Definition:** one or two plain sentences.
     - **Distinguishing feature:** the one-line test that sets this meaning apart.
@@ -66,26 +64,26 @@ Build the glossary.
 
 1. **Create a Glossary space.** Add one parent page per letter and one child page per entry, so the page tree works as an index.
 2. **Create a page template** containing a Page Properties macro with the nine template fields as row names and blank values.
-3. **Label every entry** `glossary`, plus one domain label, such as `glossary-finance`, `glossary-payments` or `glossary-ai`.
-4. **Add a Page Properties Report** to the space home page. Filter it by the `glossary` label and show Owner, Status and Last reviewed. Sort by Last reviewed to see overdue entries.
-5. **Create a disambiguation page for each overloaded word** (see the example below).
-6. **Connect Rovo Definitions.** On Confluence Cloud Standard, Premium and Enterprise plans with AI turned on, Rovo explains highlighted terms by generating a definition from your content. For an overloaded word, it may pick the wrong meaning. Override it:
+3. **Label every entry** `glossary`, plus one domain label, such as `glossary-finance`, `glossary-payments`, or `glossary-ai`.
+4. **Add a Page Properties Report** to the space home page. Filter it by the `glossary` label and show Owner, Status, and Last reviewed. Sort by Last reviewed to see overdue entries.
+5. **Create a disambiguation page for each overloaded word** (see [Write a disambiguation page](#write-a-disambiguation-page)).
+6. **Connect Rovo Definitions.** On Confluence Cloud Standard, Premium, and Enterprise plans with AI turned on, Rovo explains highlighted terms by generating a definition from your content. For an overloaded word, it may pick the wrong meaning. Override it:
     - Add a custom definition for each meaning, scoped to the space of the team that uses it, and link it to the glossary entry.
     - Set the site-wide definition to point to the disambiguation page.
 
 Use real page links in Related terms and Not to be confused with. "Not to be confused with" links always go both ways: if A lists B, B lists A.
 
-## Example: disambiguation page
+## Write a disambiguation page
 
 > **Tokenization** has three meanings at our company. Ask what the token carries:
 >
-> - **Value** → [Tokenization (Asset)](#)
-> - **Nothing usable, by design** → [Tokenization (Payment)](#)
-> - **Language** → [Tokenization (NLP)](#)
+> - **Value** → [Tokenization (Asset)](#write-the-entries)
+> - **Nothing usable, by design** → [Tokenization (Payment)](#write-the-entries)
+> - **Language** → [Tokenization (NLP)](#write-the-entries)
 
-## Example entries
+## Write the entries
 
-Owner teams are illustrative.
+This example shows the three entries for "tokenization." Owner teams are illustrative.
 
 | Field | Tokenization (Asset) | Tokenization (Payment) | Tokenization (NLP) |
 |---|---|---|---|
@@ -97,25 +95,25 @@ Owner teams are illustrative.
 | Related terms | Smart contract, Real-world assets, Settlement, Stablecoin | Token vault, PCI DSS, Data masking | Embedding, Context window, Byte-pair encoding |
 | Not to be confused with | Tokenization (Payment), Tokenization (NLP) | Tokenization (Asset), Tokenization (NLP), Encryption | Tokenization (Asset), Tokenization (Payment) |
 | Status | Active | Active | Active |
-| Last reviewed | 2026-11-15 | 2026-11-15 | 2026-11-15 |
+| Last reviewed | 15 November 2026 | 15 November 2026 | 15 November 2026 |
 
 "Encryption" is listed under Payment because a look-alike can be any term a reader might confuse with this one, not only another meaning of the same word. Encryption also links back to Tokenization (Payment).
 
-## Keep it alive
+## Keep the glossary current
 
 - **Review every 12 months.** Each owner team updates Last reviewed. The maintainer follows up on anything older, using the report from setup step 4.
 - **Invite comments.** A comment on an entry is the cheapest way to find gaps.
 - **Add terms where confusion happens.** When a meeting stalls on "what do you mean by...", create the entry and link it from the meeting notes.
-- **Link instead of redefining.** Onboarding guides, project pages and team spaces should link to glossary entries.
-- **Check page insights.** On Standard, Premium and Enterprise plans, view counts show which entries people use. Recurring questions in comments and chat show what to write next.
+- **Link instead of redefining.** Onboarding guides, project pages, and team spaces should link to glossary entries.
+- **Check page insights.** On Standard, Premium, and Enterprise plans, view counts show which entries people use. Recurring questions in comments and chat show what to write next.
 
-## Launch checklist
+## Check before launch
 
 - Every overloaded term has one entry per meaning, named `Term (Qualifier)`, plus a disambiguation page.
 - Every entry uses the nine-field template and has an owner team.
 - Every abbreviation is spelled out on first use.
 - "Not to be confused with" links go both ways.
-- A named maintainer, a proposal route and a dispute rule are written on the glossary home page.
+- A named maintainer, a proposal route, and a dispute rule are written on the glossary home page.
 - Rovo Definitions for overloaded words point to the glossary.
 
-The same pattern works for any word your teams use differently. "Account", "customer", "release" and "model" are common candidates.
+The same pattern works for any word your teams use differently. "Account," "customer," "release," and "model" are common candidates.
