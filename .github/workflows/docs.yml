@@ -32,6 +32,20 @@ jobs:
         with:
           path: site
 
+  prose:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Vale
+        run: |
+          wget -q https://github.com/errata-ai/vale/releases/download/v3.30.0/vale_3.30.0_Linux_64-bit.tar.gz
+          tar -xzf vale_3.30.0_Linux_64-bit.tar.gz vale
+      - name: Download style rules
+        run: ./vale sync
+      - name: Check prose (report only)
+        run: ./vale --no-exit --output=line docs
+
   deploy:
     if: github.ref == 'refs/heads/main'
     needs: build
