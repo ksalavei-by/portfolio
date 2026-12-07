@@ -1,9 +1,9 @@
-# How to build a company glossary
+# Build a company glossary
 
 *Writing sample: Process article*
 
 - *Audience: Technical writers and knowledge managers who set up and run a company glossary*
-- *Purpose: Show how to separate meanings, write entries, link them, and assign owners using one overloaded word ("tokenization")*
+- *Purpose: Show how to separate meanings, write entries, link them, and assign owners, using one overloaded word, "tokenization"*
 - *Skills: Terminology management and information architecture*
 
 ## Find the overloaded words
