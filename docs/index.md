@@ -38,7 +38,7 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, using a standard entry template, assigning ownership, linking entries, and setting up Confluence.
     
-    -   **[Create a Copilot agent for company terminology (how-to guide)](copilot-terminology-agent.md)**
+-   **[Create a Copilot agent for company terminology (how-to guide)](copilot-terminology-agent.md)**
 
     ---
 
