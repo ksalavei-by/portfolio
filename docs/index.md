@@ -1,4 +1,3 @@
----
 <div class="hero" markdown>
 
 # Katsiaryna Salavei
@@ -15,25 +14,25 @@ I created the samples on this site for my portfolio to show how I structure and 
 
 <div class="grid cards" markdown>
 
--   **[Merchant classification code updates (client notice)](merchant-classification-code-updates.md)**
+-   **[Merchant category code updates (technical implementation guide)](merchant-classification-code-updates.md)**
 
     ---
 
-    Client implementation notice for a merchant classification code change, written for acquirers, issuers, and processors: key dates, code changes, transaction processing rules, required actions for each audience, and testing guidance.
+    Technical implementation guide for a merchant category code change, written for acquirers, issuers, and processors: impact summary, key dates, code changes, data element and reject code specifications, client requirements, and testing scenarios.
 
 -   **[Batch update management (user guide)](batch-update-management-interface-user-guide-article.md)**
 
     ---
 
-    Task-based user guide for the Batch Update Management screen in Batch Manager, written for business users: viewing, filtering, and updating multiple scheduled batch jobs at once.
+    Task-based user guide for the Batch update management screen in Batch Manager, written for business users: viewing, filtering, and updating multiple scheduled batch jobs at once.
 
 -   **[NAND wear leveling (high-level specification)](dynamic-wear-leveling-controller-architecture-spec.md)**
 
     ---
 
-       High-level specification for NAND flash wear leveling, written for product teams, firmware engineers, and test engineers: scope and goals, approach, requirements, per-product decisions, interfaces, and success criteria.
+    High-level specification for NAND flash wear leveling, written for product teams, firmware engineers, and test engineers: scope and goals, approach, requirements, per-product decisions, interfaces, and success criteria.
 
--   **[How to build a company glossary (article)](company-glossary-guide.md)**
+-   **[How to build a company glossary (process article)](company-glossary-guide.md)**
 
     ---
 
