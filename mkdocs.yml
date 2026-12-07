@@ -22,7 +22,7 @@ nav:
       - "NAND wear leveling (high-level specification)": dynamic-wear-leveling-controller-architecture-spec.md
       - "Build a company glossary (process article)": company-glossary-guide.md
       - "Create a Copilot agent for company terminology (how-to guide)": copilot-terminology-agent.md
-      - How I work: how-i-work.md
+  - How I work: how-i-work.md
   - How this site is built: how-this-site-is-built.md
 
 markdown_extensions:

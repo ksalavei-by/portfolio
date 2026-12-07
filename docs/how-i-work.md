@@ -1,28 +1,59 @@
-# How I work
+# How I work with engineering teams
 
-## Working with Waterfall teams
+I've documented payments, financial software, insurance software, and NAND firmware. On those teams, the writing itself was rarely the hard part. The hard part was getting the right information from busy experts in time and keeping the docs in step with the product. Below is how I handle that in Waterfall and Agile teams, and what I do when things don't go to plan.
 
-In Waterfall teams, I follow standard steps to ensure the document is accurate and delivered on time (see [Merchant category code updates](merchant-classification-code-updates.md) for an example of the resulting document).
+## Release-based (Waterfall) teams
 
-1. Receive the assignment and the initial contacts, usually a project manager and an architect.
-2. Contact them to understand the change. Collect the available documentation (specification, conceptual approach) and the names of other contacts, such as developers and testers.
-3. Create a tracking ticket that records the subject matter experts (SMEs), the article status, and related tickets. Keep the status up to date throughout the process.
-4. Research earlier notices on similar changes to learn the history of the change and how the topic was presented before.
-5. Write a first draft from the information gathered.
-6. Organize a meeting with the SMEs, including the project manager, architect, developers, and testers, to verify the draft and make sure everyone agrees on the changes.
-7. Follow up with the meeting participants, sending them the updated draft, to make sure all changes were captured correctly.
-8. Send the draft to the assigned SMEs for approval to make sure the notice can be added to the combined draft of all notices for the release.
-9. Send the draft for peer review, then apply the comments from the peer review and the SME review.
-10. Check that the notice is ready to publish: free of errors, consistent with the template, and grammatically and factually accurate.
+On release-based teams, documentation is a planned deliverable with a fixed date. I treat it like a small project: I track it, take my questions to the right people, and make sure every subject matter expert (SME) has signed off before the release.
 
-## Working with Agile teams
+```mermaid
+flowchart LR
+    A[Scope] --> B[Draft]
+    B --> C[Verify with SMEs]
+    C --> D[Approve and publish]
+```
 
-In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (see [Batch update management](batch-update-management-interface-user-guide-article.md) for an example of the resulting document).
+- **Scope:** I meet the project manager and architect to understand the change, collect the specifications, and find out who else I need to talk to, such as developers and testers. I open a tracking ticket that lists the SMEs, the status, and related tickets, so anyone can see where the document stands.
+- **Draft:** I read earlier articles on similar changes to learn the history and stay consistent with how the topic was presented before. Then I write the first draft.
+- **Verify with SMEs:** I hold one review meeting with all the SMEs so disagreements come up and are settled together, not in separate email threads. Afterward I send the updated draft to everyone who attended so they can confirm I captured each change.
+- **Approve and publish:** I get written SME approval so the article can go into the release's combined draft. Then it goes through peer review and a final check against the template, the facts, and the grammar.
 
-1. Join backlog refinement. Flag which stories need documentation so the effort is included in the estimates.
-2. Make documentation part of "done." Agree with the team that a task is complete only when its documentation is.
-3. Plan the documentation work. Take on the documentation tasks at sprint planning, along with the development work.
-4. Follow the team's progress. Attend the stand-ups, start drafting early from the specs or designs, and raise blockers quickly.
-5. Write as the work progresses. Update the documentation during the sprint, not at the end.
-6. Review with the team. Check the draft and the UI text with the developer or tester, and apply their comments within the sprint.
-7. Deliver and reflect. Ship the documentation with the task, show it at the sprint review, and raise any documentation issues at the retrospective.
+**Example:** [Merchant category code updates](merchant-classification-code-updates.md), a technical implementation guide written this way.
+
+**In practice:** On a global payments platform, I also ran the tool that assembled each release's guide from individual articles and published the first draft to the writing team. Writers could see their articles in context and cross-check each other's work before review. Across two annual releases, none of my articles missed a review deadline or needed major rework after publication.
+
+## Agile teams
+
+On Agile teams, I'm part of the team. The documentation moves forward with the code and ships when the code ships.
+
+```mermaid
+flowchart LR
+    A[Refine and plan] --> B[Write during the sprint]
+    B --> C[Review with developers and testers]
+    C --> D[Ship with the feature]
+    D -.-> A
+```
+
+- **Refine and plan:** During backlog refinement, I flag the stories that need documentation so the effort is counted in the estimates. We agree that a story isn't done until its documentation is, and I take my tasks at sprint planning like everyone else.
+- **Write during the sprint:** I follow the stand-ups, start drafting from specs and designs before the feature is finished, and raise blockers early.
+- **Review with developers and testers:** I check the draft and the UI text with the developer or tester and apply their comments within the sprint.
+- **Ship with the feature:** The documentation ships with the task. I show it at the sprint review and raise any documentation problems at the retrospective.
+
+**Example:** [Batch update management](batch-update-management-interface-user-guide-article.md), a user guide written this way.
+
+**In practice:** On a financial software product, I released the user guides and release notes every sprint, working with architects, consultants, engineers, and product owners.
+
+## When things don't go to plan
+
+- **An SME goes quiet before a deadline:** I escalate early through the project manager. I also ask whether another developer or tester on the change can review in their place, so the release doesn't depend on one person.
+- **SMEs disagree:** I bring them into the same review and write down the decision in the tracking ticket. The document only says what the team has agreed.
+- **The spec is incomplete or out of date:** I write down my questions and assumptions, check them against the build or with a tester, and mark anything still open in the draft so it can't be published by mistake.
+- **The scope changes late:** I tell the team straight away what that does to the documentation, so dropping or delaying part of it is a decision the team makes on purpose and not a surprise at release.
+
+## Tools and practices
+
+- **Authoring:** MadCap Flare for modular, topic-based content, plus Markdown and XML.
+- **Docs as code:** Git, pull request reviews, MkDocs, and GitHub Actions. This site is built that way. See [How this site is built](how-this-site-is-built.md).
+- **Tracking and collaboration:** Jira, Azure DevOps, and Confluence.
+- **AI:** I set up a Copilot agent that checks drafts against a glossary and flags abbreviations that need spelling out at first use. I also use Claude, Claude Code, and ChatGPT. For a related sample, see [Create a Copilot agent for company terminology](copilot-terminology-agent.md).
+- **Consistency:** The Microsoft Writing Style Guide, the Chicago Manual of Style, templates, and a shared glossary. See [Build a company glossary](company-glossary-guide.md).
