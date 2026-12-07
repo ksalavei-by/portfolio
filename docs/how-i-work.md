@@ -2,14 +2,14 @@
 
 ## Working with Waterfall teams
 
-In Waterfall teams, I follow standard steps to ensure the document is accurate and delivered on time (see [Merchant classification code updates](merchant-classification-code-updates.md) for an example of the resulting document).
+In Waterfall teams, I follow standard steps to ensure the document is accurate and delivered on time (see [Merchant category code updates](merchant-classification-code-updates.md) for an example of the resulting document).
 
 1. Receive the assignment and the initial contacts, usually a project manager and an architect.
 2. Contact them to understand the change. Collect the available documentation (specification, conceptual approach) and the names of other contacts, such as developers and testers.
-3. Create a tracking ticket that records the subject matter experts, the article status, and related tickets. Keep the status up to date throughout the process.
+3. Create a tracking ticket that records the subject matter experts (SMEs), the article status, and related tickets. Keep the status up to date throughout the process.
 4. Research earlier notices on similar changes to learn the history of the change and how the topic was presented before.
 5. Write a first draft from the information gathered.
-6. Organize a meeting with the subject matter experts (SMEs), including the project manager, architect, developers, and testers, to verify the draft and make sure everyone agrees on the changes.
+6. Organize a meeting with the SMEs, including the project manager, architect, developers, and testers, to verify the draft and make sure everyone agrees on the changes.
 7. Follow up with the meeting participants, sending them the updated draft, to make sure all changes were captured correctly.
 8. Send the draft to the assigned SMEs for approval to make sure the notice can be added to the combined draft of all notices for the release.
 9. Send the draft for peer review, then apply the comments from the peer review and the SME review.
@@ -17,7 +17,7 @@ In Waterfall teams, I follow standard steps to ensure the document is accurate a
 
 ## Working with Agile teams
 
-In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (see [Batch update management interface](batch-update-management-interface-user-guide-article.md) for an example of the resulting document).
+In an Agile team, I work alongside the developers, and the documentation moves forward together with the work (see [Batch update management](batch-update-management-interface-user-guide-article.md) for an example of the resulting document).
 
 1. Join backlog refinement. Flag which stories need documentation so the effort is included in the estimates.
 2. Make documentation part of "done." Agree with the team that a task is complete only when its documentation is.
