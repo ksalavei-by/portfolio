@@ -21,6 +21,7 @@ nav:
       - "Batch update management (user guide)": batch-update-management-interface-user-guide-article.md
       - "NAND wear leveling (high-level specification)": dynamic-wear-leveling-controller-architecture-spec.md
       - "How to build a company glossary (process article)": company-glossary-guide.md
+      - "Create a Copilot agent for company terminology (how-to guide)": copilot-terminology-agent.md
       - How I work: how-i-work.md
   - How this site is built: how-this-site-is-built.md
 
