@@ -55,5 +55,5 @@ flowchart LR
 - **Authoring:** MadCap Flare for modular, topic-based content, plus Markdown and XML.
 - **Docs as code:** Git, pull request reviews, MkDocs, and GitHub Actions. This site is built that way. See [How this site is built](how-this-site-is-built.md).
 - **Tracking and collaboration:** Jira, Azure DevOps, and Confluence.
-- **AI:** I set up a Copilot agent that checks drafts against a glossary and flags abbreviations that need spelling out at first use. I also use Claude, Claude Code, and ChatGPT. For a related sample, see [Create a Copilot agent for company terminology](copilot-terminology-agent.md).
+- **AI:** I set up a Copilot agent that searches internal guides and published documents and tells writers whether an abbreviation needs spelling out at first use and how to write it. I also use Claude, Claude Code, and ChatGPT. For how I built it, see [Build an abbreviation agent in Copilot](copilot-terminology-agent.md).
 - **Consistency:** The Microsoft Writing Style Guide, the Chicago Manual of Style, templates, and a shared glossary. See [Build a company glossary](company-glossary-guide.md).
