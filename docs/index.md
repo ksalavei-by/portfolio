@@ -8,8 +8,6 @@ I document complex systems for engineers, developers, and end users. Most recent
 
 I enjoy working with engineering and product teams to make technical content clear and usable.
 
-I created the samples on this site for my portfolio to show how I structure and write documentation. They don't come from any employer and contain no confidential information.
-
 </div>
 
 ## Writing samples
@@ -40,11 +38,11 @@ I created the samples on this site for my portfolio to show how I structure and 
 
     Process article for documentation and knowledge teams on building a company glossary: separating overloaded terms, using a standard entry template, assigning ownership, linking entries, and setting up Confluence.
 
--   **[Create a Copilot agent for company terminology (how-to guide)](copilot-terminology-agent.md)**
+-   **[Build an abbreviation agent in Copilot (case study)](copilot-terminology-agent.md)**
 
     ---
 
-    A how-to guide for knowledge teams on creating a Microsoft 365 Copilot agent that searches multiple glossaries: knowledge setup, agent instructions with precedence rules, and a test plan for grounded answers.
+    Case study of a Microsoft 365 Copilot agent I created to tell writers whether to spell out an abbreviation at first use and how to write it: the problem, sources and precedence, agent instructions, testing, and limits.
 
 </div>
 

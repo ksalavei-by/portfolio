@@ -1,96 +1,125 @@
-# Create a Copilot agent for company terminology
+# Build an abbreviation agent in Copilot
 
-*Writing sample: How-to guide*
+*Writing sample: Case study*
 
-- *Audience: Technical writers and knowledge managers who create a terminology agent in Microsoft 365 Copilot*
-- *Purpose: Show how to write and test agent instructions that give consistent, grounded answers*
-- *Skills: Writing instructions for AI agents and test design*
+- *Audience: Documentation leads and hiring managers who want to see how a technical writer uses AI tools*
+- *Purpose: Show how I turned a recurring documentation problem into a Copilot agent, from the problem to testing*
+- *Skills: Writing instructions for AI agents, test design, and terminology management*
 
-Many companies keep several glossaries, each owned by a different team. The same term can mean one thing in a legal glossary and another in an engineering one, so people who look it up in different places get different answers. To build and maintain the glossaries themselves, see [Build a company glossary](company-glossary-guide.md).
+## The problem
 
-This agent searches four glossaries and gives every answer in the same format, called a term card. When glossaries disagree, the card shows which definition takes precedence and how the others differ. You create the agent in Microsoft 365 Copilot with Agent Builder, so you don't need Copilot Studio.
+Abbreviations caused a steady stream of review comments on our team, because each one came with its own rules:
 
-## Before you begin
+- **Spelling out at first use:** Most abbreviations needed the full form the first time they appeared, but well-known ones, such as PDF, didn't. Writers couldn't always tell which was which.
+- **Capitalization:** Some expansions were lowercase, such as merchant category code. Others were names that kept their capitals, such as Payment Card Industry Data Security Standard. The same term appeared in different forms across articles.
+- **Finding the standard form:** The approved forms were scattered across internal guides and different document types. To check one abbreviation, writers searched earlier articles to see how it was handled before. That took time and spread earlier mistakes.
 
-- Make sure you can use SharePoint files as agent knowledge. This requires a Microsoft 365 Copilot license or pay-as-you-go billing in your organization.
-- Store each glossary as a separate file in SharePoint, and give everyone who will use the agent at least read access. The agent answers each person only from files they can open.
-- Name the files exactly as the instructions refer to them: Legal defined terms, Product terms, Engineering acronyms, and Customer-facing terms.
+## What I built
 
-## Create the agent
+I created a Copilot agent that does the searching for the writer. The writer enters an abbreviation, and the agent searches the internal guides and published documents and replies with the rule:
 
-1. In Microsoft 365 Copilot, select **New agent**, and then select **Skip to configure**.
-2. On the **Configure** tab, enter a name, such as "Company terms", and a description, such as "Looks up company terms in the four company glossaries and answers with a term card for each." Copilot uses the description to decide when to use the agent, and users see it.
-3. Under **Knowledge**, add the four glossary files from SharePoint.
-4. Turn on **Only use specified sources**, and make sure **Search all websites** is off.
-5. Paste the instructions below into **Instructions**.
+> **You:** MCC
+>
+> **Agent:** **MCC** should be spelled out at first use: merchant category code (MCC). Keep the expansion lowercase, except at the start of a sentence or heading.
+> Source: Style guide
 
-**Only use specified sources** makes the agent prefer your files, but it doesn't block general knowledge. Simple questions that don't seem to need a search can still be answered from general knowledge. That's why the instructions rule it out too, and the tests check for it.
+The team gets one place to ask, instead of several places to search.
 
-## Agent instructions
+## How I built it
+
+### Choosing the tool
+
+I built the agent in Microsoft 365 Copilot with Agent Builder, not in Copilot Studio. Agent Builder is part of Copilot, so writers could use the agent where they already worked, and I could set it up without a separate development tool.
+
+### Connecting the sources
+
+I gave the agent two kinds of sources in SharePoint:
+
+- **Internal guides:** the style guide, writing guidelines, and templates.
+- **Published documents:** approved articles of every document type.
+
+I left drafts out. If the agent learned from unapproved text, it would repeat the mistakes it was meant to prevent.
+
+The two sources weren't equally reliable. A guide records a decision, but a published document only shows past use and can contain old mistakes. So I ranked the guides above the documents. When the documents disagreed and no guide settled the question, I wanted the agent to show the conflict instead of choosing a form.
+
+In the settings, I turned on **Only use specified sources** and turned off **Search all websites**. Agent Builder still can't fully block general knowledge, so the agent might recognize a common abbreviation and answer from memory. I ruled that out in the instructions as well.
+
+### Writing the instructions
+
+I wrote the instructions in four parts: the role, the answer format, the precedence of sources, and what to do when nothing is found. The most important decision was to give the agent fixed replies instead of letting it explain rules in its own words. Fixed replies make every answer look the same, so writers can read them at a glance, and errors are easy to spot in testing.
 
 ```markdown
 ## Role
-You answer questions about company terminology. Use only these four
-glossary files: Legal defined terms, Product terms, Engineering acronyms,
-and Customer-facing terms. Search them for every term, even a term you
-think you already know.
+You tell technical writers how to write abbreviations. Use only these
+sources: Internal guides and Published documents. The user enters one
+or more abbreviations, such as MCC. The user may also enter an
+expansion, such as merchant category code; then answer for its
+abbreviation. Ignore differences in capitalization in what the user
+enters.
 
 ## Answer format
-Search all four glossaries for each term the user asks about, including
-its acronym, expansion, and plural. Return one card per term, in the order
-asked:
+Search both sources for each abbreviation, including its plural. Reply
+with one answer per abbreviation, in the order entered. Use exactly one
+of these replies, and never describe the rule in your own words instead.
 
-### {Term} ({Acronym})
-**Definition:** {One or two plain-language sentences from the source.}
-**Note:** {Glossary} defines this differently: {short summary}.
-**In customer conversations:** {Wording from Customer-facing terms.}
-**Source:** {Glossary name}
-**Also defined in:** {Other glossaries that define the term the same way.}
-**Related terms:** {Up to three, comma-separated.}
+If the abbreviation needs spelling out and its expansion is lowercase:
+**{ABBR}** should be spelled out at first use: {expansion} ({ABBR}).
+Keep the expansion lowercase, except at the start of a sentence or
+heading.
+Source: {Guide or document name}
 
-Leave out any line that would be empty. If the term has no acronym, leave
-out the parentheses too. Keep each definition faithful to its source: you
-may shorten it, but don't add facts.
+If the abbreviation needs spelling out and its expansion keeps capitals:
+**{ABBR}** should be spelled out at first use: {Expansion} ({ABBR}).
+Keep the capitals.
+Source: {Guide or document name}
+
+If the abbreviation doesn't need spelling out:
+**{ABBR}** doesn't need to be spelled out.
+Source: {Guide or document name}
+
+Always write the first-use form as the expansion followed by the
+abbreviation in parentheses, never the other way around.
 
 ## Precedence
-Take the Definition from the highest-ranked glossary that defines the term:
-1. Legal defined terms
-2. Product terms
-3. Engineering acronyms
-Use Customer-facing terms for the "In customer conversations" line. If
-only Customer-facing terms defines the term, use its wording as the
-Definition too, and name it as the Source.
-
-Compare every glossary that defines the term, including Customer-facing
-terms, with the glossary used for the Definition:
-- If a glossary gives a different meaning, add one Note line for it.
-- If it gives the same meaning in different words, list it under
-  "Also defined in".
-Never list a glossary in both places.
+Take the rule from the highest-ranked source that covers it:
+1. Internal guides
+2. Published documents
+Unless a guide says otherwise, an abbreviation needs spelling out at
+first use. If no guide covers the abbreviation and published documents
+use different forms, don't choose one. Reply:
+**{ABBR}** appears in different forms in the published documents:
+{form} ({document}); {form} ({document}). The internal guides don't
+settle it, so ask the style guide owner which form to use.
 
 ## Not found
-If no glossary defines the term, reply: "{Term} isn't in the company
-glossaries." Then list up to three close matches that are defined. If
-there are none, leave out the list. Never write a definition from general
-knowledge, even for a well-known term.
+If neither source mentions the abbreviation, reply:
+**{ABBR}** isn't in the internal guides or published documents. Ask the
+style guide owner how to write it.
+Never give an expansion or capitalization from general knowledge, even
+for a well-known abbreviation.
 ```
 
-## Test the agent
+### Testing
 
-Test the agent before you share it. Start a new chat for each test, so earlier answers don't affect the next one.
+I tested the agent with abbreviations whose correct forms I already knew, starting a new chat for each test so earlier answers couldn't affect the next one.
 
-| Test | Expected result |
-|------|-----------------|
-| A term in one glossary | One card, with the correct Source line |
-| A term defined differently in two glossaries | The higher-ranked definition, plus a Note line |
-| A term worded differently but meaning the same in two glossaries | An "Also defined in" line and no Note line |
-| A term only in Customer-facing terms | A card that uses that glossary as both the Definition and the Source |
-| An acronym on its own, for example "What's SLA?" for service-level agreement | The card for the full term |
-| A term with no acronym | A heading with no empty parentheses |
-| Three terms in one question | Three cards, in the order asked |
-| A made-up term | The "not found" reply, with no invented definition |
-| A well-known term that isn't in your glossaries, for example application programming interface (API) | The "not found" reply, not a definition from general knowledge |
+| What I entered | What I checked |
+|----------------|----------------|
+| MCC | The lowercase expansion, merchant category code, in the order "expansion (abbreviation)" |
+| PCI DSS | An expansion that keeps its capitals |
+| PDF | No expansion, because the style guide says readers know it |
+| merchant category code, mcc, MCCs | The same answer as for MCC |
+| An abbreviation that an older article writes differently from the style guide | The style guide's form wins |
+| An abbreviation that published documents write in two ways | The conflict is reported, not settled |
+| A well-known abbreviation our documents never use, and a made-up one | The "not found" reply, with no expansion from general knowledge |
+| MCC, PCI DSS, PDF | Three replies, in the order entered |
 
-For every test, check that each answer still shows references to the glossary files. A card with no reference may come from general knowledge, not from your glossaries.
+Testing changed the instructions. In early tests, the agent answered in its own words and sometimes wrote the first-use form the wrong way around, as "MCC (merchant category code)". I replaced the open format with the fixed replies above and added an explicit rule for the order.
 
-If the agent keeps answering well-known terms from general knowledge, the cause is the limit described in [Create the agent](#create-the-agent), not the instructions. To block general knowledge fully, copy the agent to Copilot Studio, which has stricter knowledge settings.
+## Limits
+
+The agent searches the documents for each abbreviation but doesn't read every one, so it can miss a rare form. I treat "appears in different forms" and "not found" replies as questions for the style guide owner, not as final answers. Once a form is agreed, it goes into the internal guides, so the agent finds a rule next time.
+
+## What I'd do next
+
+The agent's conflict and "not found" replies show which abbreviations the team has never settled. The next step is to collect the agreed forms in one reference, as described in [Build a company glossary](company-glossary-guide.md). For stricter control over general knowledge, the agent could also move to Copilot Studio.
