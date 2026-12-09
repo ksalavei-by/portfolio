@@ -1,6 +1,6 @@
 # Merchant category code updates
 
-*Writing sample: Technical implementation guide.*
+*Writing sample: Technical implementation guide*
 
 - *Audience: Acquirers, issuers, processors, and payment facilitators*
 - *Purpose: Show how to document a network-wide change for several client types*
