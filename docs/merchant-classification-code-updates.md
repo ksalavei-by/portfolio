@@ -1,6 +1,6 @@
 # Merchant category code updates
 
-*Writing sample: Technical implementation guide.*
+*Writing sample: Technical implementation guide*
 
 - *Audience: Acquirers, issuers, processors, and payment facilitators*
 - *Purpose: Show how to document a network-wide change for several client types*
@@ -10,7 +10,7 @@
 
 | Field | Detail |
 |-------|--------|
-| Release | October 2027 Business Enhancements |
+| Release | October 2027 |
 | Article | 4.2 |
 | Effective date | 1 October 2027 |
 | Applies to | Acquirers, issuers, processors, payment facilitators |
@@ -21,7 +21,7 @@
 | Client type | Requirement | Authorization System | Clearing Platform | Dispute Resolution | Testing |
 |-------------|-------------|----------------------|-------------------|--------------------|---------|
 | Acquirers | Mandatory | Yes | Yes | Yes | Recommended |
-| Payment facilitators | Mandatory | Yes | Yes | No | Recommended |
+| Payment facilitators | Mandatory | Yes | Yes | Yes | Recommended |
 | Issuers | Mandatory | Yes | Yes | Yes | Recommended |
 | Processors that validate, store, or display merchant category codes (MCCs) | Mandatory | Yes | Yes | Yes | Recommended |
 | Pass-through processors | Optional | No change | No change | No change | Recommended |
@@ -31,9 +31,9 @@ Message formats, data element lengths, and data element positions don't change. 
 
 ## Article overview
 
-Effective 1 October 2027, Northbridge will add four MCCs, replace MCC 5400 with three new codes, and narrow the descriptions of MCCs 7100 and 5540. Issuers and processors that validate, store, or display MCCs must accept the new codes in production by 1 September 2027. Acquirers and payment facilitators must reclassify affected merchants by 31 March 2028.
+Effective 1 October 2027, Northbridge will add four MCCs, replace MCC 5400 with three new codes, narrow the descriptions of MCCs 7100 and 5540, and update the descriptions of four other MCCs. Issuers and processors that validate, store, or display MCCs must accept the new codes in production by 1 September 2027. Acquirers and payment facilitators must reclassify affected merchants, including merchants that fit the new MCCs, by 31 March 2028.
 
-From 1 April 2028, Northbridge will reject authorization requests that carry MCC 5400.
+From 1 April 2028, Northbridge will reject authorization requests that carry MCC 5400. Reversals, refunds, and messages for earlier transactions are exempt, as described in [Processing rules](#processing-rules).
 
 ### Background
 
@@ -46,14 +46,15 @@ All dates are in Coordinated Universal Time (UTC). A milestone that starts on a 
 | Date | Milestone |
 |------|-----------|
 | 15 March 2027 | Article published; updated MCC reference tables available |
-| 1 June 2027 | New MCCs available in the client test environment |
+| 1 June 2027 | New MCCs and the `NB-TEST-RETIRE` profile available in the client test environment |
+| 1 July 2027 | Fee programs for the new MCCs published in the Northbridge Fee Schedule |
 | 31 August 2027 | Recommended completion of regression testing |
 | 1 September 2027 | Deadline for issuers and processors to accept new MCCs in production |
 | 1 October 2027 | New MCCs effective; acquirers stop assigning MCC 5400 |
 | 15 November 2027 | Monthly MCC 5400 migration reports begin |
-| 31 January 2028 | Recommended: 75% of each acquirer's MCC 5400 volume migrated |
-| 31 March 2028 | Last day MCC 5400 is accepted in authorizations; reclassification deadline for MCCs 5400, 7100, and 5540 |
-| 1 April 2028 | Authorizations with MCC 5400 rejected |
+| 31 January 2028 | Recommended: 75% of each acquirer's MCC 5400 volume migrated, compared with its September 2027 volume |
+| 31 March 2028 | Last day MCC 5400 is accepted in authorization requests; reclassification deadline for MCCs 5400, 7100, and 5540, and for merchants that fit the new MCCs |
+| 1 April 2028 | Authorization requests with MCC 5400 rejected |
 | 30 April 2028 | Last day to submit clearing records with MCC 5400 for transactions authorized on or before 31 March 2028 |
 
 ## Details
@@ -67,7 +68,7 @@ All dates are in Coordinated Universal Time (UTC). A milestone that starts on a 
 | 5575 | Peer-to-peer resale marketplaces: individuals selling to individuals | Marketplaces with business sellers (MCC 5570) |
 | 7200 | Coworking and flexible office space: hot desks, day passes, and short-term private offices | Long-term commercial leases (MCC 6600) |
 
-A charging site that bills parking and charging as separate line items uses MCC 4170 for the charging transaction.
+A charging site that bills charging as a separate transaction from parking uses MCC 4170 for the charging transaction.
 
 ### Retired MCC and replacements
 
@@ -81,8 +82,8 @@ A charging site that bills parking and charging as separate line items uses MCC 
 
 | MCC | Current description | New description | Merchants that no longer qualify move to |
 |-----|---------------------|-----------------|------------------------------------------|
-| 7100 | Hotels and motels | Hotels, motels, and resorts (excludes short-term home rentals) | 7140 Short-term home rentals (existing MCC) |
-| 5540 | Direct marketing: continuity and subscription | Direct marketing: recurring subscriptions for physical goods | 5410, 5420, or 5490 |
+| 7100 | Hotels and motels | Hotels and motels (excludes short-term home rentals) | 7140 Short-term home rentals (existing MCC) |
+| 5540 | Direct marketing: continuity and subscription | Direct marketing: recurring subscriptions for physical goods | The MCC for their primary line of business, such as 5410, 5420, or 5490 for digital media, or 7220 for software and online services |
 
 ### Updated descriptions (no reclassification required)
 
@@ -93,6 +94,8 @@ A charging site that bills parking and charging as separate line items uses MCC 
 | 7220 | Computer programming and data processing | Software development and IT services |
 | 8900 | Schools and educational services, not elsewhere classified | Schools and educational services, not elsewhere classified, including online courses |
 
+Merchants on other MCCs that now fit an updated description may move to it, but don't have to.
+
 ## Technical specifications
 
 ### Data elements
@@ -101,25 +104,32 @@ A data element (DE) is a numbered field in an authorization or clearing message.
 
 | Data element | Name | Format | Messages | Change |
 |--------------|------|--------|----------|--------|
-| DE 18 | Merchant Type | n 4 | Authorization request and advice | New values 4155, 4170, 5410, 5420, 5490, 5575, and 7200; value 5400 rejected from 1 April 2028 |
-| DE 26 | Card Acceptor Business Code | n 4 | Clearing record | Same new values; value 5400 accepted through 30 April 2028 for transactions authorized on or before 31 March 2028, and on refunds, reversals, and dispute messages as described in [Processing rules](#processing-rules) |
-| DE 39 | Response Code | an 2 | Authorization response | Value 30 returned when DE 18 contains a retired MCC |
-| DE 44 | Additional Response Data | ans ..25 | Authorization response | Value 018 identifies DE 18 as the data element in error |
+| DE 18 | Merchant Type | n 4 | Authorization request, advice, and reversal | New values 4155, 4170, 5410, 5420, 5490, 5575, and 7200; value 5400 rejected from 1 April 2028, except as described in [Processing rules](#processing-rules) |
+| DE 18 | Merchant Type | n 4 | Clearing record | Same new values; value 5400 accepted through 30 April 2028 for transactions authorized on or before 31 March 2028, and on refunds, reversals, and dispute messages as described in [Processing rules](#processing-rules) |
+| DE 39 | Response Code | an 2 | Authorization response | Value 30 returned when the Authorization System rejects DE 18 |
+| DE 44 | Additional Response Data | ans ..25 | Authorization response | Positions 1 to 4: reject code 0114; positions 5 to 7: 018, which identifies DE 18 as the data element in error |
 
 ### Reject codes
 
 | Code | Description | Returned by | Condition |
 |------|-------------|-------------|-----------|
-| 0114 | Invalid or retired MCC | Authorization System | DE 18 = 5400 on or after 1 April 2028 |
-| 0114 | Invalid or retired MCC | Clearing Platform | DE 26 = 5400 after 30 April 2028, or for a transaction authorized after 31 March 2028, except on refunds, reversals, and dispute messages |
+| 0114 | Invalid or retired MCC | Authorization System | DE 18 = 5400 on or after 1 April 2028, except on reversals, refund authorizations, and advices described in [Processing rules](#processing-rules) |
+| 0114 | Invalid or retired MCC | Authorization System | DE 18 contains 4155, 4170, 5410, 5420, 5490, 5575, or 7200 before 1 October 2027 |
+| 0114 | Invalid or retired MCC | Clearing Platform | DE 18 = 5400 after 30 April 2028, or for a transaction authorized after 31 March 2028, except on refunds, reversals, and dispute messages |
 
-The Authorization System also returns DE 39 = 30 and DE 44 = 018 with reject code 0114.
+In authorization responses, the Authorization System returns DE 39 = 30, and DE 44 carries reject code 0114 and the data element in error. In clearing, reject code 0114 appears in the reject record.
 
 ### Processing rules
 
-- **Authorization:** From 1 April 2028 at 00:00 UTC, the Authorization System rejects requests with MCC 5400 before they reach the issuer.
+- **Authorization:** From 1 April 2028 at 00:00 UTC, the Authorization System rejects requests and advices with MCC 5400 before they reach the issuer. These messages are exempt:
+    - Reversals and refund authorizations that reference an original MCC 5400 transaction.
+    - Advices for transactions approved on or before 31 March 2028.
+- **New MCCs before the effective date:** Before 1 October 2027, the Authorization System rejects production authorizations that carry a new MCC.
+- **Transaction date:** "Authorized on or before 31 March 2028" is based on the Authorization System's UTC timestamp. For clearing records with no authorization, such as offline or below-floor-limit transactions, the transaction date in the clearing record applies.
+- **MCC in clearing:** A clearing record carries the MCC from its authorization, even if the merchant was reclassified in between. Northbridge doesn't treat that difference as an authorization-to-clearing mismatch.
+- **Late presentments:** Clearing records for MCC 5400 transactions that are submitted after 30 April 2028, such as delayed charges, must carry the merchant's new MCC.
+- **Refunds, reversals, and disputes:** These messages must carry the MCC of the original transaction. MCC 5400 is accepted on them with no end date when the original transaction used it.
 - **Merchant-initiated transactions:** Issuers must not decline a recurring, installment, or other merchant-initiated transaction only because its MCC differs from the MCC on the original transaction.
-- **Refunds, reversals, and disputes:** These messages must carry the MCC of the original transaction. MCC 5400 is accepted on them for as long as the original transaction remains within Northbridge Dispute Resolution time limits.
 - **Stand-in processing:** Stand-in parameters that refer to MCC 5400 apply to MCCs 5410, 5420, and 5490 from 1 October 2027 unless the issuer updates them.
 
 ## Client requirements
@@ -127,18 +137,22 @@ The Authorization System also returns DE 39 = 30 and DE 44 = 018 with reject cod
 ### Acquirers and payment facilitators
 
 - Load the updated MCC reference tables into onboarding and validation systems before 1 October 2027.
+- Don't send the new MCCs in production before 1 October 2027.
 - From 1 October 2027, assign MCC 5410, 5420, or 5490 to new and reclassified merchants. Don't assign MCC 5400.
 - Reclassify all MCC 5400 merchants by 31 March 2028, starting with the highest-volume merchants.
+- Move merchants that fit MCC 4155, 4170, 5575, or 7200 to the new MCC by 31 March 2028.
 - Review MCC 7100 and 5540 merchants against the narrowed descriptions, and reclassify those that no longer qualify by 31 March 2028.
-- Classify each merchant by its primary line of business: the category with the largest share of its card sales volume. Use MCC 5490 for cross-category bundles or merchants with no clear primary category.
-- Assign an MCC to each sponsored merchant of a payment facilitator or marketplace.
+- Classify each merchant by its primary line of business: the category with the largest share of its card sales volume. For merchants moving from MCC 5400 or 5540 that sell cross-category digital bundles or have no clear primary category, use MCC 5490.
+- Assign an MCC to each sponsored merchant of a payment facilitator.
+- Store the MCC of each transaction, so that refunds, reversals, and dispute messages can carry the original MCC.
 - Notify affected merchants of any pricing change at least 30 days before reclassifying them.
+- Map DE 39 = 30 with reject code 0114 to a clear message for merchants, such as "Merchant category code no longer valid. Contact your acquirer." DE 39 = 30 also covers other format errors.
 
 ### Issuers
 
 - Accept the new MCCs in production by 1 September 2027. Don't reject them or replace them with default values.
 - Continue to accept MCC 5400 in authorizations through 31 March 2028, in clearing through 30 April 2028, and on refunds, reversals, and dispute messages as described in [Processing rules](#processing-rules).
-- Review rewards, spend-control, fraud, stand-in, and commercial card rules that refer to MCCs 5400, 5540, or 7100, and extend them to the new codes where appropriate.
+- Review rewards, spend-control, fraud, stand-in, and commercial card rules that refer to MCCs 5400, 5540, or 7100, and extend them to the new codes where appropriate. Only stand-in parameters carry over automatically. Other rules, such as commercial card block lists that refer to MCC 5400, don't apply to MCCs 5410, 5420, or 5490 until you update them.
 - Update MCC descriptions on cardholder statements and account screens.
 
 ### Processors and other providers
@@ -146,27 +160,34 @@ The Authorization System also returns DE 39 = 30 and DE 44 = 018 with reject cod
 - Processors that only pass MCCs through need no system changes but should complete regression testing.
 - Processors that validate, store, or display MCCs must meet the acquirer and issuer requirements for the services they provide, including the 1 September 2027 readiness date.
 - Gateways, wallets, and other parties that keep a local MCC table must load the updated tables before 1 October 2027.
+- Gateways that initiate refunds must store the MCC of each transaction, so that refunds carry the original MCC.
 
 ## Testing
 
 Certification isn't required. Northbridge recommends completing regression testing in the client test environment by 31 August 2027. New MCCs are available there from 1 June 2027.
 
-To test behavior after MCC 5400 is retired, use test environment profile `NB-TEST-RETIRE` before 1 April 2028.
+To test behavior after MCC 5400 is retired, use test environment profile `NB-TEST-RETIRE`. It's available from 1 June 2027 until 1 April 2028.
 
 | Scenario | Profile | Expected result |
 |----------|---------|-----------------|
 | Authorization with MCC 4155, 4170, 5410, 5420, 5490, 5575, or 7200 | Standard | Approved or declined by issuer as normal |
+| Clearing record with a new MCC | Standard | Accepted and delivered to the issuer |
 | Authorization with MCC 5400 | Standard | Forwarded to issuer |
-| Authorization with MCC 5400 | `NB-TEST-RETIRE` | Rejected: DE 39 = 30, DE 44 = 018, reject code 0114 |
-| Clearing record with MCC 5400, authorized before cutoff | `NB-TEST-RETIRE` | Accepted |
-| Clearing record with MCC 5400, authorized after cutoff | `NB-TEST-RETIRE` | Rejected with reject code 0114 |
-| Refund or chargeback referencing an original MCC 5400 transaction | `NB-TEST-RETIRE` | Accepted |
+| Authorization with MCC 5400 | `NB-TEST-RETIRE` | Rejected: DE 39 = 30, DE 44 = 0114018 |
+| Reversal or refund authorization that references an original MCC 5400 transaction | `NB-TEST-RETIRE` | Accepted |
+| Advice with MCC 5400 for a transaction approved before the cutoff | `NB-TEST-RETIRE` | Accepted |
+| Clearing record with MCC 5400, authorized before the cutoff | `NB-TEST-RETIRE` | Accepted |
+| Clearing record with MCC 5400, authorized after the cutoff | `NB-TEST-RETIRE` | Rejected with reject code 0114 |
+| Clearing record with MCC 5400, submitted after 30 April 2028 | `NB-TEST-RETIRE` | Rejected with reject code 0114; accepted when resubmitted with the merchant's new MCC |
+| Clearing record whose MCC differs from its authorization because the merchant was reclassified | Standard | Accepted; not flagged as a mismatch |
+| Refund or chargeback that references an original MCC 5400 transaction | `NB-TEST-RETIRE` | Accepted |
+| Authorization with MCC 5410, 5420, or 5490 processed in stand-in | Standard | Stand-in parameters for MCC 5400 applied |
 | Recurring transaction with a new MCC after reclassification | Standard | Not declined because of the MCC change |
 
 ## Fees and compliance
 
 - Fee program and reporting group assignments for MCC 5400 carry over to MCCs 5410, 5420, and 5490.
 - Merchants moved from MCC 5540 or 7100 take the fee program of their new MCC.
-- Fee programs for MCCs 4155, 4170, 5575, and 7200 will be published in the Northbridge Fee Schedule effective 1 October 2027.
+- Fee programs for MCCs 4155, 4170, 5575, and 7200 will be published in the Northbridge Fee Schedule on 1 July 2027, effective 1 October 2027.
 - MCCs with updated descriptions keep their current fee programs.
-- Monthly reports listing merchants still on MCC 5400 will be sent to acquirers from 15 November 2027.
+- From 15 November 2027, acquirers receive monthly reports that list their merchants still on MCC 5400 and their progress toward the 75% target.
