@@ -13,6 +13,13 @@
 | Status | Approved |
 | Date | 9 December 2026 |
 
+**Revision history**
+
+| Version | Date | Changes |
+|---------|------|---------|
+| 1.0 | 4 December 2026 | First approved version |
+| 1.1 | 9 December 2026 | Added power-loss bounds tied to rated unsafe shutdowns, a conservative fallback for damaged records, leveling scope, SLC-mode pools, a data retention criterion, and other sources of P/E cycles |
+
 ## Summary
 
 Wear leveling keeps every NAND flash block in a drive aging at about the same rate. This lets the drive reach its rated endurance instead of failing early because a few blocks wore out. This document states what the feature must achieve. The firmware design documents describe how.
@@ -29,6 +36,8 @@ Each NAND block survives only a limited number of program/erase (P/E) cycles, an
 2. **Full endurance.** The drive reaches its rated endurance on standard workloads and on realistic worst cases.
 3. **Even wear.** No block wears much faster or slower than the rest, for the drive's whole life.
 4. **Low cost.** Extra writes and added delay from wear leveling stay within defined budgets.
+
+Goals 2, 3, and 4 pull against each other. Wear leveling adds writes of its own, which increase write amplification. Those writes even out wear, but they also use up endurance and add cost.
 
 **Non-goals**
 
@@ -54,12 +63,12 @@ The drive tracks the wear of every block and uses that information in four ways.
 
 Wear records are the basis for every placement and relocation decision, so the drive protects them as follows.
 
-- **When records are saved.** The drive saves wear records to NAND before any block completes more P/E cycles than the save interval since the last save, and on a clean shutdown. A trigger based only on time or on drive-wide activity doesn't meet this requirement, because a heavily used block could exceed the interval. The interval is a per-product setting.
-- **Recovery after power loss.** At startup, the drive reads the most recent valid record for each block. It then adds an allowance for the P/E cycles that could have happened since that record was saved.
+- **When records are saved.** The drive saves wear records to NAND before any block completes more P/E cycles than the save interval since the last completed save, and on a clean shutdown. A save that power loss interrupts doesn't count as completed. A trigger based only on time or on drive-wide activity doesn't meet this requirement, because a heavily used block could exceed the interval. The interval is a per-product setting.
+- **Recovery after power loss.** At startup, the drive recovers each block's P/E count, starting from the last completed save. The firmware design documents describe the method. Adding an allowance for the P/E cycles since that save meets the bound for each power loss, but not, by itself, the lifetime limit, because the over-count would add up across power losses.
 - **The bound for each power loss.** The recovered value is never below the true value. Each power loss adds no more than one save interval to a block's over-count.
-- **The lifetime limit.** Over-count from repeated power losses must not grow without limit. The total over-count of any block over the drive's life stays within a per-product limit.
+- **The lifetime limit.** Over-count from repeated power losses must not grow without limit. Up to the product's rated number of unsafe shutdowns, the total over-count of any block stays within a per-product limit. The drive counts unsafe shutdowns in the Non-Volatile Memory Express (NVMe) Unsafe Shutdowns value.
 - **Saves in progress.** Both bounds hold even if power fails while a save is in progress, so that the last valid record is one generation older, and even if P/E cycles continue while a save is being written.
-- **If no valid record exists.** If the records for some blocks are damaged, the drive treats those blocks as having the highest wear among blocks with valid records. If no block has a valid record, the drive uses a per-product default value. In both cases, the drive reports the event to the host, and the wear it reports, such as the Non-Volatile Memory Express (NVMe) Percentage Used value, includes the assumed values.
+- **If a record is damaged.** If the records for some blocks are damaged, the drive treats those blocks as having the highest wear among blocks with valid records, plus the largest wear gap the product tolerates and one save interval. That way, a damaged block's assumed wear is never below its true wear, even if it was the most worn block. If no block has a valid record, the drive uses a per-product default that is never below any block's possible true P/E count. In both cases, the drive reports the event to the host, and the wear it reports, such as the NVMe Percentage Used value, includes the assumed values.
 
 ## Decisions set per product
 
@@ -70,8 +79,8 @@ This specification deliberately gives no numeric values for these settings. Each
 - How large a wear gap is tolerated before relocation starts, when it stops, and when it is forced regardless of load.
 - The write and delay budget for background work.
 - The wear level above which blocks no longer hold long-lived data, and the policy late in life when most blocks are past it.
-- How often wear records are saved, and the lifetime limit on over-count from power losses.
-- The default wear value used when no valid wear record exists.
+- How often wear records are saved, the rated number of unsafe shutdowns, and the lifetime limit on over-count up to that number.
+- The default wear value used when no valid wear record exists. It must never under-report wear.
 - When the end-of-life warning is raised.
 
 ## Interfaces
@@ -84,20 +93,22 @@ This specification deliberately gives no numeric values for these settings. Each
 
 The feature is complete when endurance testing passes on standard client and enterprise workloads, as defined in JEDEC JESD219, and on one worst case: a drive mostly full of unchanging data with a small region rewritten constantly. Testing must show that:
 
-- the gap between the most-worn and least-worn blocks stays within product limits throughout;
+- the gap between the most-worn and least-worn blocks, within each leveling scope and pool, stays within product limits throughout;
 - the drive reaches its rated endurance, measured as defined in JEDEC JESD218;
 - at rated endurance, data written under the placement policy meets the product's data retention requirement;
 - wear-leveling overhead stays within its write and delay budgets;
 - after each power loss, recovered wear records are never below the true value, and each block's over-count grows by no more than one save interval;
-- after repeated power-loss tests, including power loss during a save, each block's total over-count stays within the product's lifetime limit.
+- after the product's rated number of unsafe shutdowns, including power loss during a save, each block's total over-count stays within the product's lifetime limit;
+- when records are damaged, or when no valid record exists, no block's assumed wear is below its true wear.
 
 ## Glossary
 
 - **Block:** the smallest unit of NAND that can be erased. It contains many pages.
-- **P/E cycle:** one program/erase cycle, that is, one erase of a block followed by new writes. Both programming and erasing wear the cells, and each block survives only a limited number of P/E cycles.
-- **Endurance:** how much data a drive can write over its life, usually expressed as terabytes written (TBW) or drive writes per day (DWPD). Endurance depends on write amplification, which wear leveling itself increases. That's why the goals of even wear and low cost pull against each other.
+- **P/E cycle:** one program and one erase of a block. Both programming and erasing wear the cells, and each block survives only a limited number of P/E cycles.
+- **Endurance:** how much data a drive can write over its life, usually expressed as terabytes written (TBW) or drive writes per day (DWPD). Endurance depends on write amplification: how many times more data the drive writes to NAND than the host sends.
 - **Wear:** the damage a block accumulates through P/E cycles.
 - **Wear record:** the stored P/E count of each block.
+- **Unsafe shutdown:** a loss of power without a clean shutdown, so that the drive can't save its records first.
 - **Over-count:** how far a recovered wear record is above the block's true P/E count.
 - **SLC mode:** using a block to store one bit per cell, often as a fast write cache. Blocks wear less per cycle in SLC mode.
 - **Garbage collection:** reclaiming blocks that contain mostly stale data.
