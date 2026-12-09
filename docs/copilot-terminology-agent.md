@@ -51,7 +51,10 @@ I wrote the instructions in four parts: the role, the answer format, the precede
 ```markdown
 ## Role
 You tell technical writers how to write abbreviations. Use only these
-sources: Internal guides and Published documents. The user enters one
+sources: Internal guides, meaning the files in the SharePoint folder
+named Internal guides, and Published documents, meaning the files in
+the folder named Published documents. In every Source line, give the
+exact file name. The user enters one
 or more abbreviations, such as MCC. The user may also enter an
 expansion, such as merchant category code; then answer for its
 abbreviation. Ignore differences in capitalization in what the user
@@ -73,9 +76,9 @@ If the abbreviation needs spelling out and its expansion keeps capitals:
 Keep the capitals.
 Source: {Guide or document name}
 
-If the abbreviation doesn't need spelling out:
+If an internal guide says the abbreviation doesn't need spelling out:
 **{ABBR}** doesn't need to be spelled out.
-Source: {Guide or document name}
+Source: {Guide name}
 
 Always write the first-use form as the expansion followed by the
 abbreviation in parentheses, never the other way around.
@@ -85,7 +88,8 @@ Take the rule from the highest-ranked source that covers it:
 1. Internal guides
 2. Published documents
 Unless a guide says otherwise, an abbreviation needs spelling out at
-first use. If no guide covers the abbreviation and published documents
+first use. Only an internal guide can exempt an abbreviation, never a
+published document alone. If no guide covers the abbreviation and published documents
 use different forms, don't choose one. Reply:
 **{ABBR}** appears in different forms in the published documents:
 {form} ({document}); {form} ({document}). The internal guides don't
@@ -108,11 +112,14 @@ I tested the agent with abbreviations whose correct forms I already knew, starti
 | MCC | The lowercase expansion, merchant category code, in the order "expansion (abbreviation)" |
 | PCI DSS | An expansion that keeps its capitals |
 | PDF | No expansion, because the style guide says readers know it |
-| merchant category code, mcc, MCCs | The same answer as for MCC |
+| merchant category code, mcc, MCCs | Three identical replies, one for each, all matching the reply for MCC |
 | An abbreviation that an older article writes differently from the style guide | The style guide's form wins |
 | An abbreviation that published documents write in two ways | The conflict is reported, not settled |
 | A well-known abbreviation our documents never use, and a made-up one | The "not found" reply, with no expansion from general knowledge |
 | MCC, PCI DSS, PDF | Three replies, in the order entered |
+| Every test | The Source line names a real guide or document, not an invented one |
+
+Answers from a language model vary from run to run, so one pass per case isn't enough. Each case needs several runs, and the whole set needs rerunning after every instruction change.
 
 Testing changed the instructions. In early tests, the agent answered in its own words and sometimes wrote the first-use form the wrong way around, as "MCC (merchant category code)". I replaced the open format with the fixed replies above and added an explicit rule for the order.
 
@@ -120,6 +127,10 @@ Testing changed the instructions. In early tests, the agent answered in its own 
 
 The agent searches the documents for each abbreviation but doesn't read every one, so it can miss a rare form. I treat "appears in different forms" and "not found" replies as questions for the style guide owner, not as final answers. Once a form is agreed, it goes into the internal guides, so the agent finds a rule next time.
 
+The precedence rules are only as reliable as the search behind them. The agent sees only the passages the search returns. If it misses the guide passage that covers an abbreviation, the agent falls back to the published documents. It can then report a conflict that a guide already settles, or miss a conflict because only one form came back.
+
+Answers also depend on who asks. The agent respects each writer's permissions, so a writer who can't open a guide gets an answer without it. Every writer who uses the agent needs read access to both folders.
+
 ## What I'd do next
 
-The agent's conflict and "not found" replies show which abbreviations the team has never settled. The next step is to collect the agreed forms in one reference, as described in [Build a company glossary](company-glossary-guide.md). For stricter control over general knowledge, the agent could also move to Copilot Studio.
+The agent's conflict and "not found" replies show which abbreviations the team has never settled. The next step is to collect the agreed forms in one reference, as described in [Build a company glossary](company-glossary-guide.md). The agent could also move to Copilot Studio, which gives tighter control over general knowledge, though not a guarantee.
