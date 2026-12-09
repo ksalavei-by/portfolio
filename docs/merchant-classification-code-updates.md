@@ -6,7 +6,7 @@
 - *Purpose: Show how to document a network-wide change for several client types*
 - *Skills: Technical implementation writing and information design*
 
-*Northbridge is a fictional card network. This article follows the general structure of card-network technical implementation guides and doesn't describe any real network, product, or rule. Code values are illustrative and don't correspond to ISO 18245 assignments.*
+*Northbridge is a fictional card network. This article follows the general structure of card-network technical implementation guides and doesn't describe any real network, product, or rule. Code values are illustrative. Some may match real ISO 18245 codes with different meanings.*
 
 | Field | Detail |
 |-------|--------|
@@ -201,3 +201,7 @@ To test behavior after MCC 5400 is retired, use test environment profile `NB-TES
 - MCCs with updated descriptions keep their current fee programs.
 - From 15 November 2027, acquirers receive monthly reports that list their merchants still on MCC 5400 and their progress toward the 75% target.
 - Reclassifications from MCCs 7100 and 5540, and moves to MCCs 4155, 4170, 5575, and 7200, aren't tracked in these reports. Northbridge checks them through its regular MCC review process.
+
+---
+
+*This document is an original writing sample. It doesn't describe or disclose any real product, network, or confidential information.*
