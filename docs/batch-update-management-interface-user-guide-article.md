@@ -45,7 +45,7 @@ The table lists the batch jobs you can view. All dates and times appear in the t
 |---|---|
 | **Job name** | The name of the scheduled batch job. |
 | **Status** | The current job status: **Scheduled**, **Running**, **Paused**, **Failed**, or **Disabled**. |
-| **Last modified** | The date and time of the most recent change to the job, including status changes such as pause and resume, and the user who made it. |
+| **Last modified** | The date and time of the most recent change that a user made to the job, including status changes such as pause and resume, and the user who made it. Changes made by the system, such as a failed run, don't update this column. |
 | **Next run** | The date and time of the next scheduled run. **Failed** and **Disabled** jobs have no next run. |
 | **Dependencies** | The number of predecessor jobs (jobs that must finish before this job runs) and dependent jobs (jobs that wait for this job), shown as predecessors / dependents. For example, **2 / 3** means two predecessor jobs and three dependent jobs. The numbers include only direct links. To see the job names, select the value. |
 
@@ -83,14 +83,17 @@ Before a regular review, filter by **Last modified** to find jobs that changed s
     |---|---|---|
     | **Pause selected** | **Scheduled** and **Running** jobs | Changes the status of each job to **Paused**. Paused jobs don't run until you resume them. A running job finishes its current run first: its status shows **Running** until the run ends, and then **Paused**. Pausing doesn't stop a run that's already in progress. |
     | **Resume selected** | **Paused** jobs | Changes the status of each job to **Scheduled**. If a job's next run time passed while it was paused, the job skips that run and runs at its next scheduled time. |
-    | **Reschedule selected** | **Scheduled**, **Paused**, and **Failed** jobs | Changes the next run of each job. The job's recurring schedule doesn't change. A **Failed** job gets a next run and returns to **Scheduled**. |
+    | **Reschedule selected** | **Scheduled**, **Paused**, and **Failed** jobs | Changes the next run of each job. The job's recurring schedule doesn't change. A **Failed** job gets a next run and returns to **Scheduled**. Fix the cause of the failure first, or the job may fail again at its new run time. |
     | **Change owner selected** | Jobs with any status | Makes another user the owner of each job. The new owner receives the job's notifications. The account that the job runs as doesn't change. |
+
+    No bulk action returns a **Disabled** job to **Scheduled**. To do that, open the job and select **Enable**.
 
 3. If the action requires more information, enter it:
 
     - **Reschedule selected**: Enter a new date and time, or an offset that moves each job's next run forward or back.
         - A new date and time uses the time zone in your profile. It applies to all selected jobs, so they all run at the same time, which can increase system load.
         - An offset keeps each job's run time relative to the others. Use **h** for hours, **m** for minutes, and **d** for days, for example `+2h`, `-30m`, or `+1d`.
+        - **Failed** jobs need a new date and time. An offset doesn't apply to them, because they have no next run to move.
     - **Change owner selected**: In the **New owner** list, select a user. The list includes only users who can edit all the selected jobs. If the list is empty, no user can edit all of them: select fewer jobs, or ask your administrator to give the new owner access.
 
 4. Review the confirmation summary. It lists the jobs that will be updated and the jobs that will be skipped, with the reason for each. Skipped jobs aren't changed. A job is skipped if:
@@ -98,12 +101,12 @@ Before a regular review, filter by **Last modified** to find jobs that changed s
     - The action doesn't apply to its status.
     - You can view the job but not edit it.
     - For **Reschedule selected**, its new run time would be in the past.
+    - For **Reschedule selected** with an offset, the job has no next run, as with **Failed** jobs.
 
 5. Select **Apply**.
 
 Batch update management updates each job separately. A job fails if it can't be updated after you select **Apply**, for example because another user changed it at the same time. The other jobs are still updated. When the action finishes, a message shows how many jobs were updated and how many failed. To see the failed jobs and the reason for each, select **View results**. Fix the cause, select **Select failed jobs** to select them in the table, and then apply the action again.
 
-To return a **Disabled** job to **Scheduled**, open the job and select **Enable**. Bulk actions don't enable jobs.
 
 ## Review recent changes
 
