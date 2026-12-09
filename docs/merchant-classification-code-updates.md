@@ -106,7 +106,8 @@ A data element (DE) is a numbered field in an authorization or clearing message.
 |--------------|------|--------|----------|--------|
 | DE 18 | Merchant Type | n 4 | Authorization request, advice, and reversal | New values 4155, 4170, 5410, 5420, 5490, 5575, and 7200; value 5400 rejected from 1 April 2028, except as described in [Processing rules](#processing-rules) |
 | DE 18 | Merchant Type | n 4 | Clearing record | Same new values; value 5400 accepted through 30 April 2028 for transactions authorized on or before 31 March 2028, and on refunds, reversals, and dispute messages as described in [Processing rules](#processing-rules) |
-| DE 90 | Original Data Elements | n 42 | Authorization reversal, refund authorization, and advice | No format change; the Authorization System uses it to link a message to the original transaction for the MCC 5400 exemptions |
+| DE 13 | Local Transaction Date | n 4 | Advice | No format change; the Authorization System uses it to decide whether an advice is exempt from the MCC 5400 rejection |
+| DE 90 | Original Data Elements | n 42 | Authorization reversal and refund authorization | No format change; now required on refund authorizations that relate to an original transaction, so the Authorization System can link them for the MCC 5400 exemption |
 | DE 39 | Response Code | an 2 | Authorization response | Value 30 returned when the Authorization System rejects DE 18 |
 | DE 44 | Additional Response Data | ans ..25 | Authorization response | Existing reject layout, now also used for MCC rejects: positions 1 to 4 carry reject code 0114, and positions 5 to 7 carry 018, which identifies DE 18 as the data element in error |
 
@@ -124,10 +125,10 @@ In authorization responses, the Authorization System returns DE 39 = 30, and DE 
 
 - **Authorization:** From 1 April 2028 at 00:00 UTC, the Authorization System rejects requests and advices with MCC 5400 before they reach the issuer. These messages are exempt:
     - Reversals and refund authorizations that reference an original MCC 5400 transaction in DE 90 (Original Data Elements).
-    - Advices whose original transaction, identified in DE 90, was approved on or before 31 March 2028.
+    - Advices for transactions approved on or before 31 March 2028, based on the local transaction date in DE 13 (Local Transaction Date). Like offline transactions, this uses a local date, not UTC.
 - **Refunds with no original transaction:** A refund authorization that doesn't reference an original transaction in DE 90 must carry the merchant's current MCC.
 - **New MCCs before the effective date:** Before 1 October 2027, the Authorization System rejects production authorizations that carry a new MCC.
-- **Transaction date:** "Authorized on or before 31 March 2028" is based on the Authorization System's UTC timestamp. For clearing records with no authorization, such as offline or below-floor-limit transactions, the local transaction date in the clearing record applies. This is the only exception to the UTC rule in [Key dates](#key-dates).
+- **Transaction date:** "Authorized on or before 31 March 2028" is based on the Authorization System's UTC timestamp. For clearing records with no authorization, such as offline or below-floor-limit transactions, the local transaction date in the clearing record applies. This and the advice rule above are the only exceptions to the UTC rule in [Key dates](#key-dates).
 - **MCC in clearing:** A clearing record carries the MCC from its authorization, even if the merchant was reclassified in between. Northbridge doesn't treat that difference as an authorization-to-clearing mismatch.
 - **Late presentments:** Exception to the clearing MCC rule: clearing records for MCC 5400 transactions that are submitted after 30 April 2028, such as delayed charges, must carry the merchant's new MCC.
 - **Refunds, reversals, and disputes:** These messages must carry the MCC of the original transaction. MCC 5400 is accepted on them with no end date when the original transaction used it. For this reason, MCC 5400 stays in Northbridge reference tables permanently, marked as retired.
@@ -147,6 +148,8 @@ In authorization responses, the Authorization System returns DE 39 = 30, and DE 
 - Classify each merchant by its primary line of business: the category with the largest share of its card sales volume, or of its expected volume for a new merchant. For merchants moving from MCC 5400 or 5540 that sell cross-category digital bundles or have no clear primary category, use MCC 5490.
 - Assign an MCC to each sponsored merchant of a payment facilitator.
 - Store the MCC of each transaction, so that refunds, reversals, and dispute messages can carry the original MCC.
+- Fill in DE 90 on reversals, and on refund authorizations that relate to an original transaction. DE 90 is now required on these refunds, because without it, a refund with MCC 5400 is rejected.
+- Keep MCC 5400 in your onboarding and validation tables, marked as retired, so that refunds, reversals, and dispute messages for MCC 5400 transactions keep working. Don't delete it.
 - Notify affected merchants of any pricing change at least 30 days before reclassifying them.
 - Map DE 39 = 30 with reject code 0114 to a clear message for merchants, such as "Merchant category code no longer valid. Contact your acquirer." DE 39 = 30 also covers other format errors.
 
@@ -180,6 +183,8 @@ To test behavior after MCC 5400 is retired, use test environment profile `NB-TES
 | Authorization with MCC 5400 | `NB-TEST-RETIRE` | Rejected: DE 39 = 30, DE 44 = 0114018 |
 | Reversal or refund authorization that references an original MCC 5400 transaction | `NB-TEST-RETIRE` | Accepted |
 | Advice with MCC 5400 for a transaction approved before the cutoff | `NB-TEST-RETIRE` | Accepted |
+| Refund authorization with MCC 5400 and no DE 90 | `NB-TEST-RETIRE` | Rejected: DE 39 = 30, DE 44 = 0114018 |
+| Refund authorization with no DE 90 that carries the merchant's current MCC | `NB-TEST-RETIRE` | Accepted |
 | Clearing record with MCC 5400, authorized before the cutoff | `NB-TEST-RETIRE` | Accepted |
 | Clearing record with MCC 5400, authorized after the cutoff | `NB-TEST-RETIRE` | Rejected with reject code 0114 |
 | Clearing record with MCC 5400, submitted after 30 April 2028 | `NB-TEST-RETIRE` | Rejected with reject code 0114; accepted when resubmitted with the merchant's new MCC |
